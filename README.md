@@ -206,9 +206,11 @@ Individual course directories may contain independently written notes, scripts, 
 
 ## Learning Progress
 
-The checklist is a tracker to be updated as courses are completed. No completion or certification is claimed by default.
+The checklist is a tracker to be updated as courses are completed.
 
-- [ ] Introduction to Genomic Technologies
+- [x] Introduction to Genomic Technologies
+- Completed: November 24, 2026
+  - [Verified Certificate](https://coursera.org/verify/0GDIWCTJ2LOI)
 - [ ] Python for Genomic Data Science
 - [ ] Algorithms for DNA Sequencing
 - [ ] Command Line Tools for Genomic Data Science
@@ -259,5 +261,3 @@ See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/term
 - [GitHub documentation](https://docs.github.com/)
 
 ---
-
-*Personal academic portfolio | Genomics • Bioinformatics • Statistics • Computational Biology*
