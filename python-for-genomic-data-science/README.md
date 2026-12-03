@@ -4,13 +4,15 @@
 **Platform:** Coursera  
 **Specialization:** Genomic Data Science  
 **Instructors:** Mihaela Pertea and Steven L. Salzberg  
-**Course:** [Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics)
+**Course:** [Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics)  
+**Status:** Completed — December 3, 2026  
+**Certificate:** [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
 
 ## About this course
 
 This course introduces Python programming and shows how it can be used to solve problems in molecular biology and genomics. It starts with basic programming and gradually introduces ways to work with DNA sequences, proteins, genomic files and bioinformatics tools.
 
-This folder contains practice problems and Python scripts based on the course lectures. The problems are written in simple language, and each one links to a separate `.py` file. The examples use small, illustrative sequences and data so that beginners can follow them.
+This folder contains practice problems and Python scripts based on the course lectures. The problems are written in simple language, and each one links to a separate `.py` file. The examples use small, illustrative sequences and data so that beginners can follow them. I also completed a modular Python project that brings together FASTA processing, sequence statistics, open reading frame analysis and repeat detection.
 
 ## How to use this folder
 
@@ -21,6 +23,7 @@ To install Biopython (for Topic 8):
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install biopython
 ```
 
 ## Course content
@@ -33,6 +36,7 @@ source .venv/bin/activate
 6. [Modules and Packages](#6-modules-and-packages)
 7. [Communicating with the Outside](#7-communicating-with-the-outside)
 8. [Biopython](#8-biopython)
+9. [Final project: DNA sequence analysis](#9-final-project-dna-sequence-analysis)
 
 ## 1. Overview of Python
 
@@ -600,6 +604,90 @@ Run: `python3 08-biopython/03_read_blast_results.py`
 
 Run Problem 8.2 first. An E-value is the expected number of chance matches of that score or better; it is not a probability of species identity.
 
+## 9. Final Project: DNA Sequence Analysis
+
+**Status:** Completed as part of the course.  
+**Language:** Python 3  
+**Project directory:** `final_project/`
+
+### Project overview
+
+For my final project, I developed a command-line program to analyse DNA sequences stored in a multi-FASTA file. I wanted to apply the Python concepts covered in the course to a biological dataset, rather than write a separate script for every calculation.
+
+The program reads sequence records, calculates sequence lengths, searches for open reading frames (ORFs) and measures the frequency of repeated DNA patterns. I divided the work into small modules so that the individual functions could be reused and tested separately. The project uses standard Python features and does not require Biopython for these analyses.
+
+### Project structure
+
+The following describes the local project files I worked with. 
+
+```text
+final_project/
+├── index.py          # Main program and user interaction
+├── sequences.py      # FASTA file reader
+├── numOfRecords.py   # Record counting
+├── lenSeq.py         # Sequence length analysis
+├── readFrame.py      # Reading frames and ORF detection
+└── repeats.py        # DNA substring frequency analysis
+```
+
+### How the modules work
+
+| Module | Function | Responsibility |
+|---|---|---|
+| `sequences.py` | `sequences()` | Reads the FASTA file and associates each sequence identifier with its DNA sequence. |
+| `numOfRecords.py` | `numOfRecords()` | Counts FASTA records using their headers. |
+| `lenSeq.py` | `seqLength()` | Calculates sequence lengths and reports the longest and shortest records, including ties. |
+| `readFrame.py` | `complement()`, `reverse_complement()`, `readFrame()` | Constructs the reverse complement and searches reading frames for complete ORFs. |
+| `repeats.py` | `findRepeats()` | Counts fixed-length DNA substrings and returns those occurring more than once. |
+| `index.py` | Main script | Imports the modules, accepts user input, filters the results and displays the requested summaries. |
+
+#### FASTA reading and sequence statistics
+
+FASTA is a text format for storing biological sequences. A record contains a header with an identifier and one or more lines of sequence data. My parser joins the sequence lines belonging to each record and stores them in a dictionary, with the sequence identifier as the key.
+
+The record-counting module reports the number of entries in the file. The length module uses the stored sequence strings to calculate their lengths and identify the longest and shortest sequences. I also accounted for the possibility that several identifiers share the same extreme length.
+
+#### Reading frames and open reading frames
+
+A reading frame determines how a nucleotide sequence is divided into codons. My program searches three frames on the original strand and three on its reverse complement. The reverse complement is constructed using DNA base-pairing rules; simply reversing the original string would not represent the opposite strand correctly.
+
+The ORF analysis searches for complete regions beginning with `ATG` and ending at the first in-frame `TAA`, `TAG` or `TGA`. It stores the strand, frame, start and end positions, length and nucleotide sequence for each region it reports. The main script then filters the results by the selected strand and frame and reports the longest ORF in the file or in a specified sequence.
+
+I use one-based positions for reporting and include the stop codon in the length. This is a computational search for potential coding regions, not experimental evidence that a region encodes a functional protein.
+
+#### DNA repeat analysis
+
+The repeat module uses a sliding-window approach to examine fixed-length substrings on the forward strand. Moving the window one base at a time allows overlapping occurrences to be counted. A frequency dictionary combines the counts across records without creating substrings across record boundaries.
+
+The main program reports the maximum frequency, the patterns that share that frequency, and the number of distinct patterns tied for the maximum. It also allows a user to look up a particular repeated substring interactively. A substring occurring only once is not retained in the repeat dictionary.
+
+### Running the local project
+
+From the course directory, in a private workspace containing the project scripts and a permitted FASTA file:
+
+```bash
+cd final_project
+python3 index.py path/to/sequences.fasta
+```
+
+The program requests a strand (`F` or `R`), a reading frame (`1`, `2` or `3`), a sequence identifier and a repeat length. The original course task focuses on the forward strand; reverse-complement analysis is an extension I added. The repeat search remains forward-strand only. A user can enter `exit` to leave the interactive repeat lookup.
+
+### Implementation notes and limitations
+
+- The ORF search version developed in this project retains the earliest start before an in-frame stop and skips nested starts in the same frame. This is sufficient for finding maximum lengths under that definition, but an exhaustive ORF enumeration would need to retain nested starts as well.
+- Reverse-strand positions are measured on the reverse complement, not mapped back to the original FASTA coordinates.
+- The complement function handles `A`, `T`, `C`, `G` and `N`; other ambiguity symbols need additional handling.
+- The main script's maximum-ORF lookup returns the first maximum if multiple ORFs tie. The repeat and sequence-length summaries explicitly account for ties.
+- The current command-line workflow exits if the selected frame has no complete ORF; separating the analyses would allow repeat analysis to continue independently.
+
+### What I learned
+
+This project helped me combine file input, string slicing, dictionaries, sets, nested loops, conditional statements and reusable functions into a single genomic data analysis workflow. It also helped me understand the distinction between codon-based searches and overlapping substring searches, the importance of sequence orientation and coordinate conventions, and how to summarise results rather than display large raw data structures.
+
+### Academic integrity and data use
+
+This is my own summary of the programming work completed during the Johns Hopkins University course on Coursera. The project description uses original wording. Assessment prompts, quiz answers, assessment-specific outputs and restricted datasets are not reproduced here. The assessed implementation and assessment files should remain in a private workspace unless their public redistribution is explicitly permitted. For a public code demonstration, use independently designed exercises and synthetic or appropriately licensed sequence data. See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/terms).
+
 ## Learning outcomes
 
 By working through these topics, a learner can develop the ability to:
@@ -612,6 +700,7 @@ By working through these topics, a learner can develop the ability to:
 - Understand modules, packages, file input and command-line arguments.
 - Read simple FASTA files and prepare basic genomic data workflows.
 - Understand how Biopython connects Python to bioinformatics tools such as BLAST.
+- Combine reusable modules into a command-line workflow for sequence statistics, ORF searches and repeat analysis.
 
 ## References and academic integrity
 

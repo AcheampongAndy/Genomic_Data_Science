@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+from repeats import findRepeats
 from numOfRecords import numOfRecords
 from lenSeq import seqLength
 from sequences import sequences
@@ -31,6 +32,12 @@ dna_seq = sequences(filename)
 # Identify ORFs
 frame = readFrame(dna_seq)
 
+# Ask the user for a strand
+strand = input("Enter strand (F or R): ").upper()
+
+if strand not in ["F", "R"]:
+    sys.exit("Invalid strand")
+
 # Ask the user for a reading frame
 reading_frame = input("Enter reading frame (1, 2 or 3): ")
 
@@ -39,20 +46,20 @@ if reading_frame not in ["1", "2", "3"]:
 
 reading_frame = int(reading_frame)
 
-# Store ORFs in the selected forward reading frame
+# Store ORFs in the selected strand and reading frame
 selected_ORFs = []
 
 for seq_id in frame:
 
     for orf in frame[seq_id]:
 
-        if orf["strand"] == "F" and orf["frame"] == reading_frame:
+        if orf["strand"] == strand and orf["frame"] == reading_frame:
 
             selected_ORFs.append((seq_id, orf))
 
 # Check if any ORFs were found
 if not selected_ORFs:
-    sys.exit("No ORFs found in the selected reading frame")
+    sys.exit("No ORFs found in the selected strand and reading frame")
 
 # Find the longest ORF in the file
 longest_ORF = max(
@@ -61,6 +68,8 @@ longest_ORF = max(
 )
 
 print("\n===== ORF ANALYSIS =====")
+
+print("Sequence strand: %s" % strand)
 
 print("Reading frame: %d" % reading_frame)
 
@@ -96,6 +105,8 @@ if identifier_ORFs:
 
     print("Sequence identifier: %s" % identifier)
 
+    print("Sequence strand: %s" % strand)
+
     print("Reading frame: %d" % reading_frame)
 
     print("Number of ORFs: %d" % len(identifier_ORFs))
@@ -109,3 +120,60 @@ if identifier_ORFs:
 else:
 
     print("No ORFs found for this identifier")
+
+
+# Repeat analysis
+
+n = int(input("\nEnter the repeat length: "))
+
+repeats = findRepeats(dna_seq, n)
+
+print("\n===== REPEAT ANALYSIS =====")
+
+print("Repeat length: %d" % n)
+print("Number of distinct repeats: %d" % len(repeats))
+
+if repeats:
+
+    max_frequency = max(repeats.values())
+
+    most_frequent = []
+
+    for substring in repeats:
+
+        if repeats[substring] == max_frequency:
+
+            most_frequent.append(substring)
+
+    print("Most frequent repeats: %s" % most_frequent)
+
+    print("Maximum frequency: %d" % max_frequency)
+
+    print("Number of most frequent repeats: %d" % len(most_frequent))
+
+    # Search for the frequency of specific repeats
+    while True:
+
+        substring = input("\nEnter a repeat to search (or exit): ")
+
+        if substring.lower() == "exit":
+            break
+
+        substring = substring.upper()
+
+        if len(substring) != n:
+            print("Enter a sequence of length %d" % n)
+            continue
+
+        if substring in repeats:
+
+            print("%s occurs %d times" % (
+                substring, repeats[substring]
+            ))
+
+        else:
+            print("The substring does not occur more than once")
+
+else:
+
+    print("No repeats of this length were found")
