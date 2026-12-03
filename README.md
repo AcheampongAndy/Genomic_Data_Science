@@ -2,6 +2,8 @@
 
 **Johns Hopkins University | Coursera Specialization**
 
+**Learning progress:** 2 of 6 courses completed (33%) — updated December 3, 2026.
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
 ![Bioconductor](https://img.shields.io/badge/Bioconductor-008C76)
@@ -88,6 +90,12 @@ This course develops programming skills through the Python language and interact
 | 4 | File input and output, interaction with external resources and Biopython |
 
 **Expected outcome:** Write structured Python scripts and notebooks capable of processing sequence information, reading files and automating basic genomic calculations.
+
+**Completed:** December 3, 2026 | [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
+
+**Course work:** [Study notes, practice scripts and final project overview](python-for-genomic-data-science/README.md).
+
+**Completed course project — DNA Sequence Analysis:** I developed a modular Python command-line workflow for multi-FASTA parsing, record counting, sequence length statistics, open reading frame searches across six reading frames, and overlapping DNA repeat frequency analysis. The project uses separate functions for each task and an interactive main script to summarise the results. The public course README documents the implementation and its limitations without publishing assessment questions, answers or restricted files.
 
 ### 3. Algorithms for DNA Sequencing
 
@@ -186,14 +194,15 @@ Common genomic formats relevant to these workflows include FASTA (sequences), FA
 
 ## Repository Structure
 
-The following is the proposed organization. Directories and files will be added as learning progresses.
+The first two course directories reflect the current course work; the remaining directories are planned and will be added as learning progresses.
 
 ```text
-genomic-data-science/
+Genomic_Data_Science/
 ├── README.md
 ├── .gitignore
-├── 01-introduction-to-genomic-technologies/
-├── 02-python-for-genomic-data-science/
+├── introduction-to-genomic-technologies/
+├── python-for-genomic-data-science/
+│   └── README.md
 ├── 03-algorithms-for-dna-sequencing/
 ├── 04-command-line-tools-for-genomic-data-science/
 ├── 05-bioconductor-for-genomic-data-science/
@@ -206,12 +215,17 @@ Individual course directories may contain independently written notes, scripts, 
 
 ## Learning Progress
 
-The checklist is a tracker to be updated as courses are completed.
+**Completed:** 2 of 6 courses (33%). The remaining four courses are not yet marked as completed.
+
+Last updated: December 3, 2026.
 
 - [x] Introduction to Genomic Technologies
-- Completed: November 24, 2026
+  - Completed: November 24, 2026
   - [Verified Certificate](https://coursera.org/verify/0GDIWCTJ2LOI)
-- [ ] Python for Genomic Data Science
+- [x] [Python for Genomic Data Science](python-for-genomic-data-science/README.md)
+  - Completed: December 3, 2026
+  - [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
+  - [Final project overview](python-for-genomic-data-science/README.md#9-final-project-dna-sequence-analysis)
 - [ ] Algorithms for DNA Sequencing
 - [ ] Command Line Tools for Genomic Data Science
 - [ ] Bioconductor for Genomic Data Science
