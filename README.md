@@ -2,7 +2,7 @@
 
 **Johns Hopkins University | Coursera Specialization**
 
-**Learning progress:** 2 of 6 courses completed (33%) — updated December 3, 2026.
+**Learning progress:** 3 of 6 courses completed (50%) — updated December 8, 2026.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
@@ -113,6 +113,12 @@ Sequencing instruments often generate fragments rather than an entire continuous
 
 **Expected outcome:** Understand why sequence analysis is computationally challenging and implement foundational algorithms for matching, aligning and assembling DNA reads.
 
+**Completed:** December 8, 2026 | [View course certificate](https://www.coursera.org/account/accomplishments/verify/9MKQTKFBR93N)
+
+**Course work:** [Study notes, 32 independent Python practice scripts and coursework overview](algorithms-for-dna-sequencing/README.md).
+
+**Completed coursework — DNA Sequence Analysis and Genome Assembly:** Through four programming assignments, I practised exact and approximate sequence matching, compared search algorithms, used k-mer and spaced-seed indexes, implemented dynamic programming for edit distance, constructed overlap graphs and explored genome assembly. The public course folder contains supplementary examples with synthetic inputs; graded solutions, official datasets and assessment results are excluded.
+
 ### 4. Command Line Tools for Genomic Data Science
 
 **Instructor:** Liliana Florea, PhD  
@@ -194,7 +200,7 @@ Common genomic formats relevant to these workflows include FASTA (sequences), FA
 
 ## Repository Structure
 
-The first two course directories reflect the current course work; the remaining directories are planned and will be added as learning progresses.
+The first three course directories reflect completed course work; the remaining directories are planned and will be added as learning progresses.
 
 ```text
 Genomic_Data_Science/
@@ -203,7 +209,8 @@ Genomic_Data_Science/
 ├── introduction-to-genomic-technologies/
 ├── python-for-genomic-data-science/
 │   └── README.md
-├── 03-algorithms-for-dna-sequencing/
+├── algorithms-for-dna-sequencing/
+│   └── README.md
 ├── 04-command-line-tools-for-genomic-data-science/
 ├── 05-bioconductor-for-genomic-data-science/
 ├── 06-statistics-for-genomic-data-science/
@@ -215,9 +222,9 @@ Individual course directories may contain independently written notes, scripts, 
 
 ## Learning Progress
 
-**Completed:** 2 of 6 courses (33%). The remaining four courses are not yet marked as completed.
+**Completed:** 3 of 6 courses (50%). The remaining three courses are not yet marked as completed.
 
-Last updated: December 3, 2026.
+Last updated: December 8, 2026.
 
 - [x] Introduction to Genomic Technologies
   - Completed: November 24, 2026
@@ -226,7 +233,10 @@ Last updated: December 3, 2026.
   - Completed: December 3, 2026
   - [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
   - [Final project overview](python-for-genomic-data-science/README.md#9-final-project-dna-sequence-analysis)
-- [ ] Algorithms for DNA Sequencing
+- [x] [Algorithms for DNA Sequencing](algorithms-for-dna-sequencing/README.md)
+  - Completed: December 8, 2026
+  - [View course certificate](https://www.coursera.org/account/accomplishments/verify/9MKQTKFBR93N)
+  - [Coursework overview](algorithms-for-dna-sequencing/README.md#completed-coursework-overview)
 - [ ] Command Line Tools for Genomic Data Science
 - [ ] Bioconductor for Genomic Data Science
 - [ ] Statistics for Genomic Data Science
@@ -251,7 +261,7 @@ As analyses are added, the goal is to provide dataset provenance, software versi
 
 All original course materials remain the property of their respective rights holders. The specialization is credited to Johns Hopkins University and its instructors, with Coursera as the learning platform.
 
-This public portfolio is intended for original study summaries, independently developed examples and shareable research exercises. It will not distribute restricted lecture materials, quiz answers, graded assignment solutions or assessment content without explicit permission. Any third-party code or dataset used will be credited and handled under its applicable license or data-use terms.
+This public portfolio is intended for original study summaries, independently developed examples and shareable research exercises. It will not distribute restricted lecture materials, quiz answers, graded assignment solutions or assessment content without explicit permission. AI assistance was used to prepare supplementary practice examples and documentation; these are not presented as independently authored graded submissions. Any third-party code or dataset used will be credited and handled under its applicable license or data-use terms.
 
 See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/terms).
 
