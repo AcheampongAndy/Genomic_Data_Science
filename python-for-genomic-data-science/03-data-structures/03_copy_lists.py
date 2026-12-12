@@ -1,4 +1,4 @@
-"""Problem 3.3: Copy, concatenate and replace list elements."""
+"""Laboratory 3.3: Copy, concatenate and replace list elements."""
 
 bases = ["A", "C", "G", "T"]
 copy_bases = bases[:]

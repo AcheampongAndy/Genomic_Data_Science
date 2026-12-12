@@ -1,4 +1,4 @@
-"""Problem 2.10: Format numerical and text output."""
+"""Laboratory 2.10: Format numerical and text output."""
 
 gc = 53.12589
 print("GC content: %.2f%%" % gc)  # Older formatting style

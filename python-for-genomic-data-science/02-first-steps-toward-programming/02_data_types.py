@@ -1,4 +1,4 @@
-"""Problem 2.2: Understand basic data types."""
+"""Laboratory 2.2: Understand basic data types."""
 
 print(type(12))       # int: whole number
 print(type(2.5))      # float: decimal number

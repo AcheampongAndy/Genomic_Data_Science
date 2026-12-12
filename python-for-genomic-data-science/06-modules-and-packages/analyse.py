@@ -1,4 +1,4 @@
-"""Problem 6.1: Save a useful DNA function in a module."""
+"""Laboratory 6.1: Save a useful DNA function in a module."""
 
 import dna_tools
 

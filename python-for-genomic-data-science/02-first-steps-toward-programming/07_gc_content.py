@@ -1,4 +1,4 @@
-"""Problem 2.7: Calculate the GC content of a DNA sequence."""
+"""Laboratory 2.7: Calculate the GC content of a DNA sequence."""
 
 dna = "ATGCGCTA"
 

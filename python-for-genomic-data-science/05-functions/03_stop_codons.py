@@ -1,4 +1,4 @@
-"""Problem 5.3: Check for an in-frame stop codon."""
+"""Laboratory 5.3: Check for an in-frame stop codon."""
 
 def has_stop_codon(dna, frame=0):
     stop_codons = {"TAA", "TAG", "TGA"}

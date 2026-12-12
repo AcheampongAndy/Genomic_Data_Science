@@ -1,4 +1,4 @@
-"""Problem 7.4: Read DNA sequences from a FASTA file."""
+"""Laboratory 7.4: Read DNA sequences from a FASTA file."""
 
 from pathlib import Path
 

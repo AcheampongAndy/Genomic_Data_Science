@@ -1,4 +1,4 @@
-"""Problem 8.3: Read BLAST results and find significant matches."""
+"""Laboratory 8.3: Read BLAST results and find significant matches."""
 
 from pathlib import Path
 
@@ -7,7 +7,7 @@ folder = Path(__file__).resolve().parent
 from Bio.Blast import NCBIXML
 
 if not (folder / "blast_results.xml").is_file():
-    raise SystemExit("Run the BLAST search in Problem 8.2 first.")
+    raise SystemExit("Run the BLAST search in Laboratory 8.2 first.")
 
 with open(folder / "blast_results.xml", encoding="utf-8") as file:
     record = NCBIXML.read(file)  # One query sequence

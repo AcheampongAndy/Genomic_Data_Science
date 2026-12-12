@@ -1,4 +1,4 @@
-"""Problem 2.3: Work with text and variables."""
+"""Laboratory 2.3: Work with text and variables."""
 
 codon = "ATG"
 sequence = "CCGTA"

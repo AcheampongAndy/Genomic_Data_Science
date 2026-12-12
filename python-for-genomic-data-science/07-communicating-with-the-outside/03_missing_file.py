@@ -1,4 +1,4 @@
-"""Problem 7.3: Handle a missing file."""
+"""Laboratory 7.3: Handle a missing file."""
 
 from pathlib import Path
 

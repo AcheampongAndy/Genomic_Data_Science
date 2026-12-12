@@ -1,4 +1,4 @@
-"""Problem 6.2: Find where Python looks for modules."""
+"""Laboratory 6.2: Find where Python looks for modules."""
 
 import sys
 

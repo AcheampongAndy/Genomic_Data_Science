@@ -1,4 +1,4 @@
-"""Problem 2.6: Search and modify a DNA string."""
+"""Laboratory 2.6: Search and modify a DNA string."""
 
 dna = "atgcgcat"
 

@@ -1,4 +1,4 @@
-"""Problem 2.5: Extract part of a DNA sequence."""
+"""Laboratory 2.5: Extract part of a DNA sequence."""
 
 dna = "ATGCCGTA"
 

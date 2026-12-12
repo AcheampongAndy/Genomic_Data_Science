@@ -1,4 +1,4 @@
-"""Problem 7.2: Read lines and move back to the beginning of a file."""
+"""Laboratory 7.2: Read lines and move back to the beginning of a file."""
 
 from pathlib import Path
 

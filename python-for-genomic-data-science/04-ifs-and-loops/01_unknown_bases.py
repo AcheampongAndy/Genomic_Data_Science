@@ -1,4 +1,4 @@
-"""Problem 4.1: Check whether a DNA sequence contains unknown bases."""
+"""Laboratory 4.1: Check whether a DNA sequence contains unknown bases."""
 
 dna = "ATGCNNA"
 

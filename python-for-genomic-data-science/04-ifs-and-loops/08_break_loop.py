@@ -1,4 +1,4 @@
-"""Problem 4.8: Stop a loop at the first unexpected character."""
+"""Laboratory 4.8: Stop a loop at the first unexpected character."""
 
 protein = "MKTQJXA"
 allowed = "ACDEFGHIKLMNPQRSTVWY"

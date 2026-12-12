@@ -1,4 +1,4 @@
-"""Problem 1.1: Plan a program to calculate GC content."""
+"""Laboratory 1.1: Plan a program to calculate GC content."""
 
 dna = "ATGCGCTA"
 # Count G and C, then divide by the sequence length.

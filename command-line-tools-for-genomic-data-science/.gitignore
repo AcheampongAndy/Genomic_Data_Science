@@ -1,0 +1,38 @@
+# Generated local synthetic data and results
+/demo_data/
+/results/
+__pycache__/
+*.pyc
+# Course material / private assessments
+homework*/
+*Homework*/
+*.pdf
+*.vtt
+subtitle*.txt
+# Genomic data and archives
+*.fa
+*.fasta
+*.fna
+*.fq
+*.fastq
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+*.bed
+*.gtf
+*.gff
+*.gff3
+*.vcf
+*.bcf
+*.csi
+*.tbi
+*.fai
+*.genes
+*.genome
+*.condition*
+*.zip
+*.gz
+*.tar
+*.log

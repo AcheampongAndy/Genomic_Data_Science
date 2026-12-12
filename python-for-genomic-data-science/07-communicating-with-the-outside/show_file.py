@@ -1,4 +1,4 @@
-"""Problem 7.5: Read a filename from the command line."""
+"""Laboratory 7.5: Read a filename from the command line."""
 
 import sys
 

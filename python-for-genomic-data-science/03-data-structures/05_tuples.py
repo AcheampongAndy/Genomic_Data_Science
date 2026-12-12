@@ -1,4 +1,4 @@
-"""Problem 3.5: Store fixed information using a tuple."""
+"""Laboratory 3.5: Store fixed information using a tuple."""
 
 record = ("sample_01", 120, "ATGC")
 print(record[0])

@@ -1,4 +1,4 @@
-"""Problem 4.3: Make a decision with more than two possibilities."""
+"""Laboratory 4.3: Make a decision with more than two possibilities."""
 
 dna = "atgnc"
 

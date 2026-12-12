@@ -1,4 +1,4 @@
-"""Problem 5.5: Understand list comprehensions, split and join."""
+"""Laboratory 5.5: Understand list comprehensions, split and join."""
 
 lengths = [len(dna) for dna in ["ATG", "GGCC", "ATGCGA"]]
 long_lengths = [length for length in lengths if length >= 4]

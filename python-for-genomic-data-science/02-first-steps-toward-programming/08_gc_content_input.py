@@ -1,4 +1,4 @@
-"""Problem 2.8: Ask the user to enter a DNA sequence."""
+"""Laboratory 2.8: Ask the user to enter a DNA sequence."""
 
 dna = input("Enter a DNA sequence: ").strip().upper()
 if not dna:

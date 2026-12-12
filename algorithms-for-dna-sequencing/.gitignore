@@ -1,5 +1,51 @@
+# Local assessed coursework and private notes
+homework*/
+private/
+# Generated data and analysis outputs
+data/
+*.fa
+*.fasta
+*.fna
+*.fq
+*.fastq
+*.sam
+*.bam
+*.cram
+*.vcf
+*.bcf
+*.bed
+*.gff
+*.gff3
+*.gtf
+*.2bit
+*.sra
+*.csv
+*.tsv
+*.gz
+*.zip
+*.tar
+*.bz2
+*.xz
+*.7z
+# Instructor-supplied modules (obtain privately through the course)
+bm_preproc.py
+kmer_index.py
+subseq_index.py
+# Course documents, screenshots, notebooks and local environment
+*.pdf
+*.ppt
+*.pptx
+*.ipynb
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.srt
+*.vtt
 __pycache__/
 *.py[cod]
 .venv/
-private-data/
-private-assessments/
+venv/
+.env
+.env.*
+.DS_Store

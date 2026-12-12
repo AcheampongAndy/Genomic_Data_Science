@@ -1,4 +1,4 @@
-"""DNA utilities used in Problem 6.3."""
+"""DNA utilities used in Laboratory 6.3."""
 
 def gc_content(dna):
     dna = dna.upper()

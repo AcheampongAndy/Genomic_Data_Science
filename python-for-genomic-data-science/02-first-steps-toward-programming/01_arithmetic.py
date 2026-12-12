@@ -1,4 +1,4 @@
-"""Problem 2.1: Use Python as a calculator."""
+"""Laboratory 2.1: Use Python as a calculator."""
 
 print(8 + 4)      # Addition
 print(8 - 4)      # Subtraction

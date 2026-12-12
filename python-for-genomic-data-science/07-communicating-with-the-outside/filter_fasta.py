@@ -1,4 +1,4 @@
-"""Problem 7.6: Filter FASTA records using command-line options."""
+"""Laboratory 7.6: Filter FASTA records using command-line options."""
 
 import getopt
 import sys

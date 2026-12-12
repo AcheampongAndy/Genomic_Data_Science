@@ -1,4 +1,4 @@
-"""Problem 3.7: Store sequences by name using a dictionary."""
+"""Laboratory 3.7: Store sequences by name using a dictionary."""
 
 motifs = {"motif_1": "ATG", "motif_2": "TATA"}
 

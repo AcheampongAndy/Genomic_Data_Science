@@ -1,4 +1,4 @@
-"""Problem 3.6: Compare gene annotations using sets."""
+"""Laboratory 3.6: Compare gene annotations using sets."""
 
 gene_a = {"DNA repair", "cell cycle", "DNA repair"}
 gene_b = {"DNA repair", "recombination"}

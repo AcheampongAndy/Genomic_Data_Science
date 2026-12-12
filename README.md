@@ -1,42 +1,37 @@
 # Genomic Data Science
 
-**Johns Hopkins University | Coursera Specialization**
+**Academic tutorials and reproducible computational laboratories**
 
-**Learning progress:** 3 of 6 courses completed (50%) — updated December 8, 2026.
+Molecular biology · Bioinformatics · Sequence algorithms · Transcriptomics · Statistical genomics
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
-![Bioconductor](https://img.shields.io/badge/Bioconductor-008C76)
-![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
-![Field](https://img.shields.io/badge/Field-Bioinformatics-555555)
+## Overview
+
+Genomic data science integrates molecular biology, computational methods and statistical inference to investigate biological information encoded in genomes. Modern sequencing technologies generate extensive molecular measurements that require systematic processing, quality assessment and interpretation before reliable biological conclusions can be drawn.
+
+This repository provides an academic teaching resource for students and researchers in genomics, bioinformatics, computational biology, applied mathematics and related quantitative disciplines. The material progresses from the biological foundations of genomic measurements to Python programming, sequence-analysis algorithms, command-line bioinformatics, R-based genomic analysis and statistical methodology.
+
+The teaching approach connects conceptual foundations with mathematical reasoning, computational implementation and biological interpretation. The detailed programming and command-line tutorials use small illustrative examples and synthetic data to make computational procedures transparent and reproducible.
+
+The curriculum is informed by the [Genomic Data Science Specialization](https://www.coursera.org/specializations/genomic-data-science) developed by Johns Hopkins University and offered through Coursera. This is an independent supplementary educational resource, not an official university or Coursera publication.
 
 ## Table of Contents
 
-- [About the specialization](#about-the-specialization)
 - [Learning objectives](#learning-objectives)
+- [Educational resources](#educational-resources)
+- [Teaching methodology](#teaching-methodology)
 - [Course curriculum](#course-curriculum)
-- [Instructors](#instructors)
 - [Tools and technologies](#tools-and-technologies)
+- [Genomic analysis workflow](#genomic-analysis-workflow)
 - [Repository structure](#repository-structure)
-- [Learning progress](#learning-progress)
+- [Laboratory setup](#laboratory-setup)
 - [Research applications](#research-applications)
-- [Reproducibility](#reproducibility)
-- [Academic integrity and attribution](#academic-integrity-and-attribution)
+- [Reproducibility and methodological standards](#reproducibility-and-methodological-standards)
+- [References and academic attribution](#references-and-academic-attribution)
 - [Resources](#resources)
-
-## About the Specialization
-
-Genomic data science brings together molecular biology, genetics, computational science and statistics to investigate biological information encoded in genomes. Modern sequencing experiments generate large volumes of data that must be processed, analysed and interpreted before meaningful biological conclusions can be drawn.
-
-The [Genomic Data Science Specialization](https://www.coursera.org/specializations/genomic-data-science), developed by Johns Hopkins University and offered through Coursera, introduces the biological principles and computational techniques required to work with sequencing data. Its curriculum progresses from understanding how genomic measurements are generated to implementing sequence-analysis algorithms, operating bioinformatics software and applying statistical methods to genomic experiments.
-
-This repository is a personal learning portfolio for the specialization. It is intended to document independently written study notes, original code, supplementary exercises, reproducible analyses and independent projects. It is not an official Johns Hopkins University or Coursera repository.
-
-The official specialization listing, reviewed on 29 November 2026, contains six courses. The descriptions below summarise their published syllabi in original wording; the proposed portfolio projects and broader research applications are personal learning goals rather than official course requirements.
 
 ## Learning Objectives
 
-Through this specialization, I aim to develop the ability to:
+The curriculum is designed to develop the following competencies:
 
 - Explain the relationships between DNA, RNA, proteins, genes and observable biological characteristics.
 - Understand how sequencing experiments produce genomic measurements and how those measurements can be used to investigate biological questions.
@@ -44,11 +39,40 @@ Through this specialization, I aim to develop the ability to:
 - Implement computational approaches for sequence matching, alignment and genome assembly.
 - Use a Unix/Linux environment to manage genomic files and execute bioinformatics workflows.
 - Work with genomic annotations, sequence data and gene expression measurements in R and Bioconductor.
-- Apply experimental design, exploratory analysis, regression, normalization and statistical testing to genomic studies.
+- Apply experimental design, exploratory analysis, regression, normalisation and statistical testing to genomic studies.
 - Interpret high-dimensional genomic data while accounting for technical variation, confounding and multiple comparisons.
 - Document computational analyses so that their methods and results can be reproduced.
 
+## Educational Resources
+
+The following detailed laboratory collections accompany the curriculum. Each collection includes a course-level guide, section-level documentation and executable examples.
+
+| Tutorial collection | Computational laboratories | Principal methods |
+|---|---:|---|
+| [Python for Genomic Data Science](python-for-genomic-data-science/README.md) | 52 | Sequence processing, data structures, modular programming and Biopython |
+| [Algorithms for DNA Sequencing](algorithms-for-dna-sequencing/README.md) | 32 | Exact and approximate matching, dynamic programming, alignment and assembly |
+| [Command Line Tools for Genomic Data Science](command-line-tools-for-genomic-data-science/README.md) | 39 | Unix pipelines, genomic file formats, alignment, variant analysis and transcriptomics |
+| **Total** | **123** | |
+
+The curriculum below also outlines genomic technologies, Bioconductor and statistical genomics. The table counts the three detailed laboratory collections only; it does not imply that equivalent laboratory collections are available for every subject. Laboratory execution requirements and verification details are documented in the respective course guides.
+
+## Teaching Methodology
+
+The computational laboratories follow a structured approach:
+
+1. **Objective:** Define the biological or computational question.
+2. **Conceptual foundations:** Introduce the relevant scientific principles and mathematical definitions.
+3. **Worked methodology:** Develop the reasoning behind an algorithm, statistical method or command-line procedure.
+4. **Implementation:** Present the corresponding Python program or shell commands.
+5. **Execution and example output:** Provide instructions for reproducing the example and interpreting its output.
+6. **Interpretation and limitations:** Discuss assumptions, coordinate conventions, numerical results and biological relevance where applicable.
+7. **Independent exercise:** Extend the method to a related problem and encourage independent verification.
+
+Readers are encouraged to examine the input, predict the result, execute the implementation and explain any discrepancy before extending the method to larger datasets.
+
 ## Course Curriculum
+
+The six subject areas below follow the source specialization's curriculum. Module descriptions summarise the course content; supplementary laboratories and research extensions are distinct from official assessments.
 
 | No. | Course | Instructor(s) | Principal focus |
 |:---:|---|---|---|
@@ -68,12 +92,12 @@ This course establishes the biological and quantitative background needed to und
 
 | Module | Main topics |
 |---|---|
-| 1 | Molecular and cell biology, genome organization, transcription, translation and genotype–phenotype relationships |
+| 1 | Molecular and cell biology, genome organisation, transcription, translation and genotype–phenotype relationships |
 | 2 | PCR, next-generation sequencing and applications of genomic measurements |
 | 3 | Computing fundamentals, algorithms and the role of software in genomic analysis |
 | 4 | Reproducible research, experimental design, variation, statistical inference, correlation and causation |
 
-**Expected outcome:** Be able to describe the origin of genomic data, distinguish biological and computational questions, and explain why careful experimental design and analysis are necessary.
+**Learning outcome:** Be able to describe the origin of genomic data, distinguish biological and computational questions, and explain why careful experimental design and analysis are necessary.
 
 ### 2. Python for Genomic Data Science
 
@@ -89,13 +113,11 @@ This course develops programming skills through the Python language and interact
 | 3 | Functions, modules and reusable packages |
 | 4 | File input and output, interaction with external resources and Biopython |
 
-**Expected outcome:** Write structured Python scripts and notebooks capable of processing sequence information, reading files and automating basic genomic calculations.
+**Learning outcome:** Write structured Python scripts and notebooks capable of processing sequence information, reading files and automating basic genomic calculations.
 
-**Completed:** December 3, 2026 | [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
+**Computational laboratories:** [Python for Genomic Data Science](python-for-genomic-data-science/README.md) — 52 exercises covering fundamental programming, data structures, reusable functions, FASTA processing and Biopython.
 
-**Course work:** [Study notes, practice scripts and final project overview](python-for-genomic-data-science/README.md).
-
-**Completed course project — DNA Sequence Analysis:** I developed a modular Python command-line workflow for multi-FASTA parsing, record counting, sequence length statistics, open reading frame searches across six reading frames, and overlapping DNA repeat frequency analysis. The project uses separate functions for each task and an interactive main script to summarise the results. The public course README documents the implementation and its limitations without publishing assessment questions, answers or restricted files.
+**Integrative application:** A modular DNA sequence analysis workflow illustrates multi-FASTA parsing, record counting, sequence-length statistics, six-frame open reading frame (ORF) searches and overlapping substring frequency analysis. The technical overview addresses sequence orientation, coordinate conventions and the limitations of computational ORF prediction.
 
 ### 3. Algorithms for DNA Sequencing
 
@@ -111,13 +133,11 @@ Sequencing instruments often generate fragments rather than an entire continuous
 | 3 | Edit distance, dynamic programming, sequence alignment and read overlaps |
 | 4 | Genome assembly algorithms and graph-based representations |
 
-**Expected outcome:** Understand why sequence analysis is computationally challenging and implement foundational algorithms for matching, aligning and assembling DNA reads.
+**Learning outcome:** Understand why sequence analysis is computationally challenging and implement foundational algorithms for matching, aligning and assembling DNA reads.
 
-**Completed:** December 8, 2026 | [View course certificate](https://www.coursera.org/account/accomplishments/verify/9MKQTKFBR93N)
+**Computational laboratories:** [Algorithms for DNA Sequencing](algorithms-for-dna-sequencing/README.md) — 32 exercises integrating mathematical derivations, Python implementations, worked examples and algorithm verification.
 
-**Course work:** [Study notes, 32 independent Python practice scripts and coursework overview](algorithms-for-dna-sequencing/README.md).
-
-**Completed coursework — DNA Sequence Analysis and Genome Assembly:** Through four programming assignments, I practised exact and approximate sequence matching, compared search algorithms, used k-mer and spaced-seed indexes, implemented dynamic programming for edit distance, constructed overlap graphs and explored genome assembly. The public course folder contains supplementary examples with synthetic inputs; graded solutions, official datasets and assessment results are excluded.
+**Integrative application:** Exact and approximate matching, k-mer and spaced-seed indexing, edit distance, overlap graphs and genome reconstruction illustrate the relationship between algorithmic correctness, computational complexity and sequencing uncertainty.
 
 ### 4. Command Line Tools for Genomic Data Science
 
@@ -133,9 +153,11 @@ This course teaches the use of shell commands and specialist genomic software fo
 | 3 | Read mapping, sequence variation, variant calling, Bowtie, BWA, SAMtools and BCFtools |
 | 4 | Transcriptome analysis, RNA-seq workflows and visual inspection using IGV |
 
-**Expected outcome:** Use the terminal to handle genomic files, chain commands into workflows, run alignment and variant-analysis tools, and inspect genomic results.
+**Learning outcome:** Use the terminal to handle genomic files, chain commands into workflows, run alignment and variant-analysis tools, and inspect genomic results.
 
-**Software note:** The original syllabus includes older RNA-seq tools such as TopHat and Cufflinks. Historical course workflows will be identified as such; independent projects may use maintained alternatives where appropriate.
+**Software note:** The original syllabus includes older RNA-seq tools such as TopHat and Cufflinks. Historical workflows are distinguished from supplementary approaches using tools such as HISAT2, StringTie and count-based differential expression methods.
+
+**Computational laboratories:** [Command Line Tools for Genomic Data Science](command-line-tools-for-genomic-data-science/README.md) — 39 exercises covering Unix pipelines, genomic formats, reference alignment, variant analysis and transcriptomics. Tool-dependent laboratories specify software prerequisites and distinguish demonstrated outputs from expected results.
 
 ### 5. Bioconductor for Genomic Data Science
 
@@ -151,7 +173,7 @@ Bioconductor is an ecosystem of R packages for computational biology. This cours
 | 3 | ExpressionSet, SummarizedExperiment, GEOquery, biomaRt and R's S4 object system |
 | 4 | Short-read data, Rsamtools, limma, oligo, minfi and count-based RNA-seq analysis |
 
-**Expected outcome:** Work with standard Bioconductor data containers, retrieve annotations, manipulate genomic intervals and establish R-based genomic analysis workflows.
+**Learning outcome:** Work with standard Bioconductor data containers, retrieve annotations, manipulate genomic intervals and establish R-based genomic analysis workflows.
 
 ### 6. Statistics for Genomic Data Science
 
@@ -163,15 +185,110 @@ Genomic measurements are affected by biological variation, experimental conditio
 | Module | Main topics |
 |---|---|
 | 1 | Reproducibility, R Markdown, experimental design, exploratory analysis, transformations and clustering |
-| 2 | Preprocessing, normalization, linear models and batch effects |
+| 2 | Preprocessing, normalisation, linear models and batch effects |
 | 3 | Logistic and count regression, generalized linear models, permutation tests, p-values and multiple testing |
 | 4 | Gene set enrichment and workflows for RNA-seq, ChIP-seq, DNA methylation, GWAS and eQTL studies |
 
-**Expected outcome:** Select appropriate statistical methods for genomic data, assess uncertainty, account for confounding and multiplicity, and communicate results through reproducible analyses.
+**Learning outcome:** Select appropriate statistical methods for genomic data, assess uncertainty, account for confounding and multiplicity, and communicate results through reproducible analyses.
 
-## Instructors
+## Tools and Technologies
 
-The seven instructors listed across the official course pages are acknowledged below. Their contributions are described in relation to the specialization, rather than as claims about their current institutional appointments.
+| Tool or technology | Application |
+|---|---|
+| Python and Biopython | Biological sequence processing and computational algorithms |
+| Jupyter / IPython | Interactive computational notebooks |
+| R and R Markdown | Statistical analysis, visualisation and reproducible reporting |
+| Bioconductor | Genomic data structures, annotations and omics analysis |
+| Unix/Linux and shell scripting | File processing and workflow automation |
+| Bowtie, BWA, SAMtools and BCFtools | Read alignment, alignment processing and variant analysis |
+| Integrated Genomics Viewer (IGV) | Interactive exploration of genomic tracks |
+| Git and GitHub | Version control and computational documentation |
+
+Common genomic formats relevant to these workflows include FASTA (sequences), FASTQ (reads and quality scores), SAM/BAM (alignments), VCF (variants), and BED/GFF/GTF (genomic features and intervals).
+
+## Genomic Analysis Workflow
+
+A typical sequencing analysis begins with a biological question and proceeds through data generation, quality assessment, computational processing and interpretation. The appropriate workflow depends on the assay and research objective.
+
+```mermaid
+flowchart TD
+    A[Biological question and experimental design] --> B[Sequencing data: FASTQ]
+    B --> C[Quality assessment and preprocessing]
+    C --> D[Read alignment or appropriate quantification]
+    D --> E[DNA variant analysis]
+    D --> F[RNA expression analysis]
+    E --> G[Statistical evaluation and interpretation]
+    F --> G
+    G --> H[Reproducible reporting]
+```
+
+Reference-based DNA analysis may generate SAM/BAM alignments and VCF variant records, while RNA-seq analysis may generate transcript annotations or gene-level count matrices. Not all RNA-seq workflows require genomic alignment. Statistical analysis should account for experimental design, technical variation and uncertainty; computational outputs alone do not establish biological causality.
+
+## Repository Structure
+
+The following directory layout describes the subject areas and intended organisation of the repository. The three detailed tutorial collections are linked above; additional teaching and research directories may be developed separately.
+
+```text
+Genomic_Data_Science/
+├── README.md
+├── .gitignore
+├── introduction-to-genomic-technologies/
+├── python-for-genomic-data-science/
+├── algorithms-for-dna-sequencing/
+├── command-line-tools-for-genomic-data-science/
+├── 05-bioconductor-for-genomic-data-science/
+├── 06-statistics-for-genomic-data-science/
+├── projects/
+└── resources/
+```
+
+Each developed laboratory collection contains documentation and executable scripts organised by topic. Synthetic data generators provide small local examples where needed. The `projects/` and `resources/` directories are intended for supplementary research exercises and reference material.
+
+## Laboratory Setup
+
+The introductory Python and shell laboratories require Python 3 and a Unix-compatible shell. Specialist genomic software and Biopython are required only for the relevant laboratories; R and Bioconductor are associated with the corresponding curriculum topics.
+
+From the repository root, enter the desired course directory and consult its README for installation requirements and execution commands. For example:
+
+```bash
+cd python-for-genomic-data-science
+python3 generate_demo_data.py
+python3 01-overview-of-python/01_plan_gc_content.py
+```
+
+Use the course-specific instructions for dependencies, generated data and tests. External database queries require network access and may return different results over time. Do not submit private or controlled-access sequences to public services.
+
+## Research Applications
+
+The curriculum provides methodological foundations for computational biology, cancer genomics, transcriptomics, statistical genetics and biomedical data science. The following are potential research extensions rather than claims of completed research.
+
+| Research area | Illustrative investigation | Relevant methodology |
+|---|---|---|
+| Sequence composition | Compare nucleotide composition across biological sequences | FASTA parsing, GC content, descriptive statistics |
+| Computational genomics | Evaluate exact and approximate matching on simulated sequence data | Indexing, dynamic programming, algorithmic complexity |
+| Sequencing workflows | Construct a reproducible reference-based analysis pipeline | Quality assessment, alignment, variant processing |
+| Transcriptomics | Investigate expression differences between experimental conditions | R, Bioconductor, normalisation and statistical modelling |
+| Statistical genomics | Assess uncertainty in high-dimensional biological comparisons | Experimental design, regression, multiple-testing correction |
+
+Single-cell and spatial transcriptomics represent further extensions that require additional methodological training, assay-specific data processing and validation.
+
+## Reproducibility and Methodological Standards
+
+Computational examples should document their input data, software dependencies, relevant parameters, execution commands and output interpretation. For analyses of public biological datasets, record the accession identifier, data provenance, reference genome or annotation version, and applicable usage terms.
+
+- Distinguish synthetic demonstrations from empirical biological analyses.
+- Report coordinate conventions, sequence orientation and the treatment of ambiguous nucleotides when relevant.
+- Identify experimental assumptions, quality-control procedures and statistical limitations.
+- Distinguish actual execution results from illustrative or software-dependent expected outputs.
+- Use version control and avoid committing large, restricted or sensitive datasets, credentials or personally identifiable information.
+
+Successful execution on small examples demonstrates the behaviour of the teaching implementations under those conditions; it does not establish clinical validity or performance on large-scale datasets.
+
+## References and Academic Attribution
+
+The curricular foundation is the [Genomic Data Science Specialization](https://www.coursera.org/specializations/genomic-data-science), Johns Hopkins University, Coursera. The official course links are provided in the curriculum above.
+
+The following instructors are acknowledged for their contributions to the source curriculum.
 
 | Instructor | Teaching contribution |
 |---|---|
@@ -183,87 +300,7 @@ The seven instructors listed across the official course pages are acknowledged b
 | Liliana Florea, PhD | Command-line bioinformatics and sequencing workflows |
 | Kasper Daniel Hansen, PhD | R, Bioconductor and genomic data representation |
 
-## Tools and Technologies
-
-| Tool or technology | Application |
-|---|---|
-| Python and Biopython | Biological sequence processing and computational algorithms |
-| Jupyter / IPython | Interactive computational notebooks |
-| R and R Markdown | Statistical analysis, visualization and reproducible reporting |
-| Bioconductor | Genomic data structures, annotations and omics analysis |
-| Unix/Linux and shell scripting | File processing and workflow automation |
-| Bowtie, BWA, SAMtools and BCFtools | Read alignment, alignment processing and variant analysis |
-| Integrated Genomics Viewer (IGV) | Interactive exploration of genomic tracks |
-| Git and GitHub | Version control and portfolio documentation (repository tools) |
-
-Common genomic formats relevant to these workflows include FASTA (sequences), FASTQ (reads and quality scores), SAM/BAM (alignments), VCF (variants), and BED/GFF/GTF (genomic features and intervals).
-
-## Repository Structure
-
-The first three course directories reflect completed course work; the remaining directories are planned and will be added as learning progresses.
-
-```text
-Genomic_Data_Science/
-├── README.md
-├── .gitignore
-├── introduction-to-genomic-technologies/
-├── python-for-genomic-data-science/
-│   └── README.md
-├── algorithms-for-dna-sequencing/
-│   └── README.md
-├── 04-command-line-tools-for-genomic-data-science/
-├── 05-bioconductor-for-genomic-data-science/
-├── 06-statistics-for-genomic-data-science/
-├── projects/
-└── resources/
-```
-
-Individual course directories may contain independently written notes, scripts, notebooks and permitted supporting materials. The `projects/` directory will contain original analyses and extensions beyond the assessed coursework, and `resources/` will hold useful links and references.
-
-## Learning Progress
-
-**Completed:** 3 of 6 courses (50%). The remaining three courses are not yet marked as completed.
-
-Last updated: December 8, 2026.
-
-- [x] Introduction to Genomic Technologies
-  - Completed: November 24, 2026
-  - [Verified Certificate](https://coursera.org/verify/0GDIWCTJ2LOI)
-- [x] [Python for Genomic Data Science](python-for-genomic-data-science/README.md)
-  - Completed: December 3, 2026
-  - [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
-  - [Final project overview](python-for-genomic-data-science/README.md#9-final-project-dna-sequence-analysis)
-- [x] [Algorithms for DNA Sequencing](algorithms-for-dna-sequencing/README.md)
-  - Completed: December 8, 2026
-  - [View course certificate](https://www.coursera.org/account/accomplishments/verify/9MKQTKFBR93N)
-  - [Coursework overview](algorithms-for-dna-sequencing/README.md#completed-coursework-overview)
-- [ ] Command Line Tools for Genomic Data Science
-- [ ] Bioconductor for Genomic Data Science
-- [ ] Statistics for Genomic Data Science
-
-## Research Applications
-
-The knowledge acquired through this specialization provides a foundation for further study in computational biology, cancer genomics, transcriptomics, statistical genetics and biomedical data science. Potential independent projects include:
-
-- Developing a Python notebook to describe nucleotide composition and compare biological sequences.
-- Comparing sequence-matching algorithms using synthetic or openly licensed datasets.
-- Constructing a small, documented command-line workflow for public sequencing data.
-- Investigating gene expression differences in an openly accessible dataset using R and Bioconductor.
-- Exploring the role of multiple-testing correction in high-dimensional biological analyses.
-
-These are proposed portfolio projects, not completed work or official Coursera assignments. More advanced areas, such as single-cell and spatial transcriptomics, require additional training beyond this specialization.
-
-## Reproducibility
-
-As analyses are added, the goal is to provide dataset provenance, software versions, installation instructions, analysis scripts, relevant parameters and clear explanations of results. Large or restricted genomic datasets should not be committed to Git. Where permitted, data access instructions and accession identifiers will be provided instead. Personally identifiable information, credentials and controlled-access data must not be published.
-
-## Academic Integrity and Attribution
-
-All original course materials remain the property of their respective rights holders. The specialization is credited to Johns Hopkins University and its instructors, with Coursera as the learning platform.
-
-This public portfolio is intended for original study summaries, independently developed examples and shareable research exercises. It will not distribute restricted lecture materials, quiz answers, graded assignment solutions or assessment content without explicit permission. AI assistance was used to prepare supplementary practice examples and documentation; these are not presented as independently authored graded submissions. Any third-party code or dataset used will be credited and handled under its applicable license or data-use terms.
-
-See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/terms).
+The supplementary tutorials, explanations and computational examples are educational adaptations, developed with AI-assisted drafting and documentation. They are not official course materials, graded submissions or original research findings. Restricted lecture content, assessment prompts, graded solutions and restricted datasets are not intended for public redistribution. Third-party software and data remain subject to their applicable licences and data-use conditions. See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/terms).
 
 ## Resources
 
@@ -283,5 +320,3 @@ See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/term
 - [NCBI Sequence Read Archive (SRA)](https://www.ncbi.nlm.nih.gov/sra)
 - [Ensembl](https://www.ensembl.org/)
 - [GitHub documentation](https://docs.github.com/)
-
----

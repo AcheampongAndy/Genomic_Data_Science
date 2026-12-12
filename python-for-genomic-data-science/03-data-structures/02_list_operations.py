@@ -1,4 +1,4 @@
-"""Problem 3.2: Add, remove and count items in a list."""
+"""Laboratory 3.2: Add, remove and count items in a list."""
 
 samples = ["S1", "S2"]
 samples.append("S3")

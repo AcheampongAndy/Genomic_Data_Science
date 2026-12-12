@@ -1,4 +1,4 @@
-"""Problem 5.6: Find the complement and reverse complement of DNA."""
+"""Laboratory 5.6: Find the complement and reverse complement of DNA."""
 
 def complement(dna):
     pairs = {"A": "T", "T": "A", "C": "G", "G": "C", "N": "N"}

@@ -1,4 +1,4 @@
-"""Problem 2.9: Convert input into the correct data type."""
+"""Laboratory 2.9: Convert input into the correct data type."""
 
 text = "25"
 number = int(text)

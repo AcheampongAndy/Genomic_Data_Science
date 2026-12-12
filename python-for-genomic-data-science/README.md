@@ -1,624 +1,2171 @@
 # Python for Genomic Data Science
 
-**Institution:** Johns Hopkins University  
-**Platform:** Coursera  
-**Specialization:** Genomic Data Science  
-**Instructors:** Mihaela Pertea and Steven L. Salzberg  
-**Course:** [Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics)  
-**Status:** Completed — December 3, 2026  
-**Certificate:** [View course certificate](https://coursera.org/verify/0WJS681UUCKP)
+**Academic tutorials and reproducible computational laboratories**  
+*Python programming, sequence analysis, genomic file processing and bioinformatics*
 
-## About this course
+[![Python 3](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Biopython](https://img.shields.io/badge/Biopython-Bioinformatics-16803C)](https://biopython.org/)
 
-This course introduces Python programming and shows how it can be used to solve problems in molecular biology and genomics. It starts with basic programming and gradually introduces ways to work with DNA sequences, proteins, genomic files and bioinformatics tools.
+## Overview
 
-This folder contains practice problems and Python scripts based on the course lectures. The problems are written in simple language, and each one links to a separate `.py` file. The examples use small, illustrative sequences and data so that beginners can follow them. I also completed a modular Python project that brings together FASTA processing, sequence statistics, open reading frame analysis and repeat detection.
+This educational resource introduces computational approaches to biological sequence analysis using Python. It is designed for students in genomics, bioinformatics, computational biology and related quantitative disciplines. The tutorials progress from elementary programming concepts to reusable sequence-analysis functions, file processing and database-assisted sequence comparison. No prior programming experience is assumed for the introductory laboratories.
 
-## How to use this folder
+Each laboratory integrates an explicit objective, conceptual explanation, implementation, executable command, example output and an independent exercise. The aim is to enable readers to reproduce the computation and understand its assumptions, rather than merely execute a script.
 
-Open a terminal in this course folder. Python 3 is required. Read a problem, open its linked solution, and run the command shown below it. The sample FASTA file is included. Only the Biopython examples require an additional Python package.
+## Learning outcomes
 
-To install Biopython (for Topic 8):
+On completion of the tutorials, readers should be able to:
+
+- Formulate computational problems with defined inputs, algorithms and outputs.
+- Manipulate DNA strings and calculate nucleotide composition under explicit denominator conventions.
+- Select appropriate data structures for sequence records, annotations and numerical measurements.
+- Apply conditionals, iteration and indexing to biological sequence searches.
+- Design reusable functions for strand orientation, codon analysis and sequence statistics.
+- Organise code into modules and packages and implement command-line workflows.
+- Parse multi-FASTA data, preserve record identifiers and filter sequences by length.
+- Explain the role of Biopython and BLAST, and interpret alignment evidence without overstating biological conclusions.
+
+## Academic context and course credential
+
+| Item | Details |
+|---|---|
+| Institution | Johns Hopkins University |
+| Platform | Coursera |
+| Specialization | Genomic Data Science |
+| Course instructors | Mihaela Pertea and Steven L. Salzberg |
+| Official course | [Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics) |
+| Completion | December 3, 2026 |
+| Credential | [View course certificate](https://coursera.org/verify/0WJS681UUCKP) |
+
+The tutorials are supplementary educational materials; they are not an official university course publication.
+
+## Laboratory setup and execution
+
+Open a terminal in the `python-for-genomic-data-science` directory. Python 3 and a Unix-like terminal are sufficient for Sections 1–7. Biopython is required for Section 8. To create an isolated environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install biopython
+python -m pip install -r requirements.txt
+python3 generate_demo_data.py
 ```
+
+The generator creates a small artificial FASTA file locally for Section 7. It preserves an existing fixture. No course datasets or assessed solutions are distributed. Execute commands from the course directory unless otherwise indicated. The scripts are provided separately so that each concept can be examined in isolation.
+
+Numerical outputs in the offline laboratories were checked by execution. Environment-dependent output is identified as such. Online BLAST exercises are protocols; database contents and results change, and no online search result is asserted here.
+
+## Coordinate and sequence conventions
+
+| Convention | Interpretation |
+|---|---|
+| Python indexing | Zero-based positions; slices exclude their stop index. |
+| DNA representation | Strings are written in the 5′ to 3′ direction unless stated otherwise. |
+| Ambiguous bases | N represents an unspecified nucleotide; other ambiguity symbols may require explicit handling. |
+| GC content | The full-length and known-base denominators are distinguished in the relevant laboratories. |
+| Reading frames | Python offsets 0, 1 and 2 correspond to forward frames 1, 2 and 3. |
+| Biological interpretation | Sequence motifs and potential coding regions are computational observations, not experimental validation. |
 
 ## Course content
 
-1. [Overview of Python](#1-overview-of-python)
-2. [First Steps Toward Programming](#2-first-steps-toward-programming)
-3. [Data Structures](#3-data-structures)
-4. [Ifs and Loops](#4-ifs-and-loops)
-5. [Functions](#5-functions)
-6. [Modules and Packages](#6-modules-and-packages)
-7. [Communicating with the Outside](#7-communicating-with-the-outside)
-8. [Biopython](#8-biopython)
+1. [Overview of Python](#1-overview-of-python) — 2 laboratories ([section guide](01-overview-of-python/README.md))
+2. [First Steps Toward Programming](#2-first-steps-toward-programming) — 10 laboratories ([section guide](02-first-steps-toward-programming/README.md))
+3. [Data Structures](#3-data-structures) — 7 laboratories ([section guide](03-data-structures/README.md))
+4. [Ifs and Loops](#4-ifs-and-loops) — 11 laboratories ([section guide](04-ifs-and-loops/README.md))
+5. [Functions](#5-functions) — 8 laboratories ([section guide](05-functions/README.md))
+6. [Modules and Packages](#6-modules-and-packages) — 3 laboratories ([section guide](06-modules-and-packages/README.md))
+7. [Communicating with the Outside](#7-communicating-with-the-outside) — 8 laboratories ([section guide](07-communicating-with-the-outside/README.md))
+8. [Biopython](#8-biopython) — 3 laboratories ([section guide](08-biopython/README.md))
 9. [Final project: DNA sequence analysis](#9-final-project-dna-sequence-analysis)
 
 ## 1. Overview of Python
 
-Python is a programming language used to automate tasks, analyse data and solve scientific problems. In genomics, it can help us count DNA bases, search for patterns and process large files.
+**Focus:** Algorithm design and scientific computation.
 
-Before writing a program, it helps to identify the input, decide what to do with it and describe the expected output. This is called planning an algorithm. Pseudocode describes those steps in ordinary language before we turn them into actual code.
+**Learning objectives:** Define computational inputs and outputs; express a scientific calculation as an algorithm; execute a Python script.
 
-### Problem 1.1: Plan a program to calculate GC content
+### Laboratory 1.1: Plan a program to calculate GC content
 
-Plan a program to calculate the percentage of G and C bases in ATGCGCTA. Write the steps first, then turn them into a program.
+**Objective.** Plan a program to calculate the percentage of G and C bases in ATGCGCTA. Write the steps first, then turn them into a program.
 
-**Solution:** [01_plan_gc_content.py](01-overview-of-python/01_plan_gc_content.py)
+**Conceptual foundations and methodology.** An algorithm specifies the input, operations and output independently of a programming language. For a sequence of length $L$, GC percentage is $100(n_G+n_C)/L$. Here four of the eight nucleotides are G or C. The denominator is the full sequence length; the example assumes unambiguous DNA.
 
-Run: `python3 01-overview-of-python/01_plan_gc_content.py`
+**Implementation:** [01_plan_gc_content.py](01-overview-of-python/01_plan_gc_content.py)
 
-**Expected result:** 50.0%
+```python
+"""Plan a program to calculate GC content."""
 
-Plan: count G and C, divide by the number of bases, multiply by 100, then display the result.
+dna = "ATGCGCTA"
+# Count G and C, then divide by the sequence length.
+gc_count = dna.count("G") + dna.count("C")
+percentage = 100 * gc_count / len(dna)
+print(f"{percentage:.1f}%")
+```
 
-### Problem 1.2: Run a first Python program
+**Execution** (from the course directory):
 
-Write a program that displays the message Hello, genomics! on the screen.
+```bash
+python3 01-overview-of-python/01_plan_gc_content.py
+```
 
-**Solution:** [02_hello_genomics.py](01-overview-of-python/02_hello_genomics.py)
+**Example output**
 
-Run: `python3 01-overview-of-python/02_hello_genomics.py`
+```text
+50.0%
+```
 
-**Expected result:** Hello, genomics!
+**Independent exercise.** Calculate GC percentage for `GGCCAT` by hand, then change the sequence in the script and compare the results.
+
+### Laboratory 1.2: Run a first Python program
+
+**Objective.** Write a program that displays the message Hello, genomics! on the screen.
+
+**Conceptual foundations and methodology.** `print()` writes a representation of its argument to standard output. Quotation marks define a string literal and are not printed. The interpreter executes top-level statements in order.
+
+**Implementation:** [02_hello_genomics.py](01-overview-of-python/02_hello_genomics.py)
+
+```python
+"""Run a first Python program."""
+
+print("Hello, genomics!")
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 01-overview-of-python/02_hello_genomics.py
+```
+
+**Example output**
+
+```text
+Hello, genomics!
+```
+
+**Independent exercise.** Add a second print statement that displays a DNA sequence and its length.
 
 ## 2. First Steps Toward Programming
 
-This part covers numbers, strings, variables, basic operations, user input and the first DNA analysis program.
+**Focus:** Numerical operations, strings and nucleotide composition.
 
-### Problem 2.1: Use Python as a calculator
+**Learning objectives:** Distinguish data types, apply arithmetic and string operations, explain zero-based indexing, and format quantitative results.
 
-Use Python to add, subtract, multiply and divide 8 and 4. Also try powers, floor division, remainders and order of operations.
+### Laboratory 2.1: Use Python as a calculator
 
-**Solution:** [01_arithmetic.py](02-first-steps-toward-programming/01_arithmetic.py)
+**Objective.** Use Python to add, subtract, multiply and divide 8 and 4. Also try powers, floor division, remainders and order of operations.
 
-Run: `python3 02-first-steps-toward-programming/01_arithmetic.py`
+**Conceptual foundations and methodology.** The operators `+`, `-`, `*` and `/` perform arithmetic; `/` returns a floating-point result. `**` denotes exponentiation, `//` floor division and `%` remainder. Multiplication takes precedence over addition unless parentheses change the evaluation order. These operations are useful for estimating coverage, counting complete codons and computing proportions.
 
-**Expected result:** 12, 4, 32, 2.0, 64, 3, 2, 11
+**Implementation:** [01_arithmetic.py](02-first-steps-toward-programming/01_arithmetic.py)
 
-### Problem 2.2: Understand basic data types
+```python
+"""Use Python as a calculator."""
 
-Find the Python data types of 12, 2.5, 2 + 3j, the DNA string ATGC and True.
+print(8 + 4)      # Addition
+print(8 - 4)      # Subtraction
+print(8 * 4)      # Multiplication
+print(8 / 4)      # Division
+print(8 ** 2)     # Power
+print(17 // 5)    # Floor division
+print(17 % 5)     # Remainder
+print(3 + 2 * 4)  # Multiplication comes first
+```
 
-**Solution:** [02_data_types.py](02-first-steps-toward-programming/02_data_types.py)
+**Execution** (from the course directory):
 
-Run: `python3 02-first-steps-toward-programming/02_data_types.py`
+```bash
+python3 02-first-steps-toward-programming/01_arithmetic.py
+```
 
-**Expected result:** int, float, complex, str, bool
+**Example output**
 
-### Problem 2.3: Work with text and variables
+```text
+12
+4
+32
+2.0
+64
+3
+2
+11
+```
 
-Join ATG and CCGTA, repeat ATG three times, and check whether ATG occurs in CCGTA. Copy a numerical variable and increase the copy by 2.
+**Independent exercise.** For a 101-base read, use floor division and remainder to calculate the number of complete codons and leftover bases.
 
-**Solution:** [03_string_variables.py](02-first-steps-toward-programming/03_string_variables.py)
+### Laboratory 2.2: Understand basic data types
 
-Run: `python3 02-first-steps-toward-programming/03_string_variables.py`
+**Objective.** Find the Python data types of 12, 2.5, 2 + 3j, the DNA string ATGC and True.
 
-**Expected result:** ATGCCGTA; ATGATGATG; False; 4 and 6
+**Conceptual foundations and methodology.** Python associates each value with a type. Integers represent discrete counts, floats represent approximate real numbers, strings represent sequences, and Boolean values express logical conditions. Complex numbers have real and imaginary parts. `type()` inspects the type of a value; it does not convert it.
 
-### Problem 2.4: Display text on separate lines
+**Implementation:** [02_data_types.py](02-first-steps-toward-programming/02_data_types.py)
 
-Display DNA and RNA on separate lines, use a tab between labels and sequences, and print text containing an apostrophe.
+```python
+"""Understand basic data types."""
 
-**Solution:** [04_print_text.py](02-first-steps-toward-programming/04_print_text.py)
+print(type(12))       # int: whole number
+print(type(2.5))      # float: decimal number
+print(type(2 + 3j))   # complex: complex number
+print(type("ATGC"))   # str: text
+print(type(True))     # bool: True or False
+```
 
-Run: `python3 02-first-steps-toward-programming/04_print_text.py`
+**Execution** (from the course directory):
 
-**Expected result:** Formatted text on separate lines.
+```bash
+python3 02-first-steps-toward-programming/02_data_types.py
+```
 
-### Problem 2.5: Extract part of a DNA sequence
+**Example output**
 
-Given ATGCCGTA, display its first, last and second-to-last bases, the first three bases, the remaining bases and its length.
+```text
+<class 'int'>
+<class 'float'>
+<class 'complex'>
+<class 'str'>
+<class 'bool'>
+```
 
-**Solution:** [05_dna_slicing.py](02-first-steps-toward-programming/05_dna_slicing.py)
+**Independent exercise.** Inspect the type of `"12"`, `12` and `12.0`, and explain why these values cannot always be used interchangeably.
 
-Run: `python3 02-first-steps-toward-programming/05_dna_slicing.py`
+### Laboratory 2.3: Work with text and variables
 
-**Expected result:** A, A, T, ATG, ATG, CCGTA, 8
+**Objective.** Join ATG and CCGTA, repeat ATG three times, and check whether ATG occurs in CCGTA. Copy a numerical variable and increase the copy by 2.
 
-### Problem 2.6: Search and modify a DNA string
+**Conceptual foundations and methodology.** String concatenation joins sequences in their given order, while multiplication repeats a string. The `in` operator tests for a contiguous substring and returns a Boolean. Assigning an integer to a second variable does not cause later reassignment of the second variable to change the first.
 
-Use atgcgcat to count g and gc, change letter case, find the first and last gc, search for tt and replace t with u.
+**Implementation:** [03_string_variables.py](02-first-steps-toward-programming/03_string_variables.py)
 
-**Solution:** [06_string_methods.py](02-first-steps-toward-programming/06_string_methods.py)
+```python
+"""Work with text and variables."""
 
-Run: `python3 02-first-steps-toward-programming/06_string_methods.py`
+codon = "ATG"
+sequence = "CCGTA"
 
-**Expected result:** First gc at index 2, last at 4; tt is not found (-1).
+print(codon + sequence)  # Join two strings
+print(codon * 3)         # Repeat a string
+print(codon in sequence) # Check if a string occurs in another
 
-### Problem 2.7: Calculate the GC content of a DNA sequence
+length = 4
+new_length = length
+new_length = new_length + 2
+print(length, new_length)
+```
 
-Calculate the GC content of ATGCGCTA by counting G and C, dividing by the sequence length and multiplying by 100.
+**Execution** (from the course directory):
 
-**Solution:** [07_gc_content.py](02-first-steps-toward-programming/07_gc_content.py)
+```bash
+python3 02-first-steps-toward-programming/03_string_variables.py
+```
 
-Run: `python3 02-first-steps-toward-programming/07_gc_content.py`
+**Example output**
 
-**Expected result:** 50.0%
+```text
+ATGCCGTA
+ATGATGATG
+False
+4 6
+```
 
-### Problem 2.8: Ask the user to enter a DNA sequence
+**Independent exercise.** Construct a tandem repeat of `CAG` four times and test whether `AGC` occurs within it.
 
-Ask the user for a nonempty DNA sequence and calculate its GC percentage. Accept lowercase or uppercase letters.
+### Laboratory 2.4: Display text on separate lines
 
-**Solution:** [08_gc_content_input.py](02-first-steps-toward-programming/08_gc_content_input.py)
+**Objective.** Display DNA and RNA on separate lines, use a tab between labels and sequences, and print text containing an apostrophe.
 
-Run: `python3 02-first-steps-toward-programming/08_gc_content_input.py`
+**Conceptual foundations and methodology.** Escape sequences control text representation: `\n` inserts a newline and `\t` a tab. Triple-quoted strings can span several lines. Tab-separated output is particularly useful when preparing tables for shell utilities or statistical software.
 
-**Expected result:** For atgcgcta: GC content: 50.00%
+**Implementation:** [04_print_text.py](02-first-steps-toward-programming/04_print_text.py)
 
-### Problem 2.9: Convert input into the correct data type
+```python
+"""Display text on separate lines."""
 
-Convert the text 25 to an integer and add 5. Try converting decimal text, a number to text, and characters to and from Unicode code points.
+print("DNA\tATGC\nRNA\tAUGC")
+print("It's a DNA sequence.")
+print("""First sequence: ATGC
+Second sequence: GGTA""")
+```
 
-**Solution:** [09_type_conversion.py](02-first-steps-toward-programming/09_type_conversion.py)
+**Execution** (from the course directory):
 
-Run: `python3 02-first-steps-toward-programming/09_type_conversion.py`
+```bash
+python3 02-first-steps-toward-programming/04_print_text.py
+```
 
-**Expected result:** 30, 2.5, 100, A, 65
+**Example output**
 
-### Problem 2.10: Format numerical and text output
+```text
+DNA	ATGC
+RNA	AUGC
+It's a DNA sequence.
+First sequence: ATGC
+Second sequence: GGTA
+```
 
-Display 53.12589 to two decimal places, then practise field widths, scientific notation, octal, hexadecimal and string formatting.
+**Independent exercise.** Print a two-column table containing a sequence identifier and its nucleotide sequence, with one record per line.
 
-**Solution:** [10_output_formatting.py](02-first-steps-toward-programming/10_output_formatting.py)
+### Laboratory 2.5: Extract part of a DNA sequence
 
-Run: `python3 02-first-steps-toward-programming/10_output_formatting.py`
+**Objective.** Given ATGCCGTA, display its first, last and second-to-last bases, the first three bases, the remaining bases and its length.
 
-**Expected result:** GC content: 53.13%
+**Conceptual foundations and methodology.** Python uses zero-based indices. Negative indices count backward from the end. A slice `dna[start:stop]` includes the start position but excludes the stop position; therefore `dna[:3]` extracts exactly three bases. A biological one-based position $q$ corresponds to Python index $q-1$.
+
+**Implementation:** [05_dna_slicing.py](02-first-steps-toward-programming/05_dna_slicing.py)
+
+```python
+"""Extract part of a DNA sequence."""
+
+dna = "ATGCCGTA"
+
+print(dna[0])     # First base
+print(dna[-1])    # Last base
+print(dna[-2])    # Second-to-last base
+print(dna[0:3])   # First three bases
+print(dna[:3])    # Same as dna[0:3]
+print(dna[3:])    # Everything after the first three bases
+print(len(dna))   # Number of bases
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 02-first-steps-toward-programming/05_dna_slicing.py
+```
+
+**Example output**
+
+```text
+A
+A
+T
+ATG
+ATG
+CCGTA
+8
+```
+
+**Independent exercise.** Extract bases at biological positions 2 through 5 of `ATGCCGTA` using one slice.
+
+### Laboratory 2.6: Search and modify a DNA string
+
+**Objective.** Use atgcgcat to count g and gc, change letter case, find the first and last gc, search for tt and replace t with u.
+
+**Conceptual foundations and methodology.** Strings are immutable: methods such as `upper()` and `replace()` produce new strings. `find()` returns the first matching offset or `-1`; `rfind()` returns the last. `count()` counts non-overlapping matches, which is an important distinction in repeat analysis. Replacing T with U illustrates RNA spelling, not a complete model of transcription.
+
+**Implementation:** [06_string_methods.py](02-first-steps-toward-programming/06_string_methods.py)
+
+```python
+"""Search and modify a DNA string."""
+
+dna = "atgcgcat"
+
+print(dna.count("g"))    # Count G bases
+print(dna.count("gc"))   # Count GC patterns
+print(dna.upper())       # Convert to uppercase
+print(dna.lower())       # Convert to lowercase
+print(dna.find("gc"))    # First position of GC
+print(dna.find("gc", 3)) # Search from position 3
+print(dna.rfind("gc"))   # Last position of GC
+print(dna.find("tt"))    # -1 means not found
+print(dna.islower())     # Is the text lowercase?
+print(dna.isupper())     # Is the text uppercase?
+print(dna.replace("t", "u")) # Replace T with U in a new string
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 02-first-steps-toward-programming/06_string_methods.py
+```
+
+**Example output**
+
+```text
+2
+2
+ATGCGCAT
+atgcgcat
+2
+4
+4
+-1
+True
+False
+augcgcau
+```
+
+**Independent exercise.** Compare `"AAAA".count("AA")` with a one-base sliding-window search for `AA`.
+
+### Laboratory 2.7: Calculate the GC content of a DNA sequence
+
+**Objective.** Calculate the GC content of ATGCGCTA by counting G and C, dividing by the sequence length and multiplying by 100.
+
+**Conceptual foundations and methodology.** GC content describes nucleotide composition rather than gene expression or coding potential. For the eight-base example, two G bases and two C bases produce a percentage of 50. The calculation uses all positions in the denominator; ambiguous positions require a stated policy.
+
+**Implementation:** [07_gc_content.py](02-first-steps-toward-programming/07_gc_content.py)
+
+```python
+"""Calculate the GC content of a DNA sequence."""
+
+dna = "ATGCGCTA"
+
+# Count guanine and cytosine bases
+number_g = dna.count("G")
+number_c = dna.count("C")
+
+# Convert the fraction into a percentage
+gc_percentage = 100 * (number_g + number_c) / len(dna)
+print(gc_percentage)
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 02-first-steps-toward-programming/07_gc_content.py
+```
+
+**Example output**
+
+```text
+50.0
+```
+
+**Independent exercise.** Calculate the GC percentages of `ATATAT` and `GGCCGG` and explain the difference.
+
+### Laboratory 2.8: Ask the user to enter a DNA sequence
+
+**Objective.** Ask the user for a nonempty DNA sequence and calculate its GC percentage. Accept lowercase or uppercase letters.
+
+**Conceptual foundations and methodology.** `input()` returns text. Applying `strip()` removes leading and trailing whitespace, and `upper()` normalises case. The empty-string check prevents division by zero. The original exercise accepts other characters, so it is a demonstration rather than a complete DNA validation routine.
+
+**Implementation:** [08_gc_content_input.py](02-first-steps-toward-programming/08_gc_content_input.py)
+
+```python
+"""Ask the user to enter a DNA sequence."""
+
+dna = input("Enter a DNA sequence: ").strip().upper()
+if not dna:
+    raise SystemExit("Please enter a nonempty DNA sequence.")
+
+gc_percentage = 100 * (dna.count("G") + dna.count("C")) / len(dna)
+
+print(f"GC content: {gc_percentage:.2f}%")
+```
+
+**Execution** (from the course directory):
+
+```bash
+printf 'atgcgcta\n' | python3 02-first-steps-toward-programming/08_gc_content_input.py
+```
+
+**Example output**
+
+```text
+Enter a DNA sequence: GC content: 50.00%
+```
+
+**Independent exercise.** Extend the script to reject characters outside `ACGTN` and state how unknown bases should affect the denominator.
+
+### Laboratory 2.9: Convert input into the correct data type
+
+**Objective.** Convert the text 25 to an integer and add 5. Try converting decimal text, a number to text, and characters to and from Unicode code points.
+
+**Conceptual foundations and methodology.** Explicit conversion is necessary because input read from the terminal is a string. `int()` and `float()` interpret numerical text; `str()` creates a text representation. `ord()` maps a character to its Unicode code point and `chr()` performs the inverse. ASCII-based sequencing-quality encodings use a related idea, but the quality offset must be known.
+
+**Implementation:** [09_type_conversion.py](02-first-steps-toward-programming/09_type_conversion.py)
+
+```python
+"""Convert input into the correct data type."""
+
+text = "25"
+number = int(text)
+
+print(number + 5)
+print(float("2.5"))
+print(str(100))
+print(chr(65))
+print(ord("A"))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 02-first-steps-toward-programming/09_type_conversion.py
+```
+
+**Example output**
+
+```text
+30
+2.5
+100
+A
+65
+```
+
+**Independent exercise.** Convert the text `"42"` into an integer and calculate `ord("I") - 33` as a Phred+33 encoding exercise.
+
+### Laboratory 2.10: Format numerical and text output
+
+**Objective.** Display 53.12589 to two decimal places, then practise field widths, scientific notation, octal, hexadecimal and string formatting.
+
+**Conceptual foundations and methodology.** Formatting controls the displayed representation without changing the underlying numeric value. `:.2f` gives two digits after the decimal point; `%e` produces scientific notation. Field width assists alignment of text reports. Python f-strings provide a readable alternative to older percent-style formatting.
+
+**Implementation:** [10_output_formatting.py](02-first-steps-toward-programming/10_output_formatting.py)
+
+```python
+"""Format numerical and text output."""
+
+gc = 53.12589
+print("GC content: %.2f%%" % gc)  # Older formatting style
+print(f"GC content: {gc:.2f}%")  # Python 3 f-string
+print("%4d" % 12)                # Width of four characters
+print("%e" % 0.000002)           # Scientific notation
+print("%o %x" % (10, 10))        # Octal and hexadecimal
+print("Sequence: %s" % "ATGC")   # String substitution
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 02-first-steps-toward-programming/10_output_formatting.py
+```
+
+**Example output**
+
+```text
+GC content: 53.13%
+GC content: 53.13%
+  12
+2.000000e-06
+12 a
+Sequence: ATGC
+```
+
+**Independent exercise.** Print 0.0000317 in scientific notation and as a fixed-point value with six decimal places.
 
 ## 3. Data Structures
 
-Genomic data often contains many sequences, gene names and numerical measurements. Lists, tuples, sets and dictionaries help organise these values.
+**Focus:** Representation of biological records.
 
-### Problem 3.1: Store and update gene information using a list
+**Learning objectives:** Select lists, tuples, sets or dictionaries according to ordering, mutability, uniqueness and lookup requirements.
 
-Store a gene name and three example measurements in a list. Retrieve the name, last value and measurements, then change the name.
+### Laboratory 3.1: Store and update gene information using a list
 
-**Solution:** [01_gene_data_list.py](03-data-structures/01_gene_data_list.py)
+**Objective.** Store a gene name and three example measurements in a list. Retrieve the name, last value and measurements, then change the name.
 
-Run: `python3 03-data-structures/01_gene_data_list.py`
+**Conceptual foundations and methodology.** Lists are ordered, mutable collections. Indexing selects an element, slicing selects a range and assignment replaces an element. A mixed list can store a label and measurements, although named fields or a structured table are preferable when a larger analysis depends on clearly defined columns.
 
-**Expected result:** GENE1 becomes GENE2.
+**Implementation:** [01_gene_data_list.py](03-data-structures/01_gene_data_list.py)
 
-### Problem 3.2: Add, remove and count items in a list
+```python
+"""Store and update gene information using a list."""
 
-Start with sample names S1 and S2. Add three samples, remove the last and first entries, count S2 and reverse the remaining list.
+gene_data = ["GENE1", 0.02, 0.001, 0.05]
 
-**Solution:** [02_list_operations.py](03-data-structures/02_list_operations.py)
+print(gene_data[0])      # Gene name
+print(gene_data[-1])     # Last measurement
+print(gene_data[1:])     # All measurements
 
-Run: `python3 03-data-structures/02_list_operations.py`
+gene_data[0] = "GENE2"  # Update the gene name
+print(gene_data)
+```
 
-**Expected result:** Final list: S4, S3, S2.
+**Execution** (from the course directory):
 
-### Problem 3.3: Copy, concatenate and replace list elements
+```bash
+python3 03-data-structures/01_gene_data_list.py
+```
 
-Copy the list A, C, G, T. Replace the first two elements of the copy with N, append N to a new list, and clear the copy without changing the original.
+**Example output**
 
-**Solution:** [03_copy_lists.py](03-data-structures/03_copy_lists.py)
+```text
+GENE1
+0.05
+[0.02, 0.001, 0.05]
+['GENE2', 0.02, 0.001, 0.05]
+```
 
-Run: `python3 03-data-structures/03_copy_lists.py`
+**Independent exercise.** Create a record with a gene label and four measurements; calculate their arithmetic mean without including the label.
 
-**Expected result:** Copy becomes N, G, T before clearing.
+### Laboratory 3.2: Add, remove and count items in a list
 
-### Problem 3.4: Sort sequence lengths
+**Objective.** Start with sample names S1 and S2. Add three samples, remove the last and first entries, count S2 and reverse the remaining list.
 
-Sort the sequence lengths 300, 120, 450 and 200. Compare sorting a copy with sorting the original list.
+**Conceptual foundations and methodology.** `append()` adds one object, whereas `extend()` adds each element of an iterable. `pop()` removes and returns an element; `del` removes by position. `count()` counts equal elements and `reverse()` reverses the list in place.
 
-**Solution:** [04_sort_lengths.py](03-data-structures/04_sort_lengths.py)
+**Implementation:** [02_list_operations.py](03-data-structures/02_list_operations.py)
 
-Run: `python3 03-data-structures/04_sort_lengths.py`
+```python
+"""Add, remove and count items in a list."""
 
-**Expected result:** 120, 200, 300, 450
+samples = ["S1", "S2"]
+samples.append("S3")
+samples.extend(["S4", "S5"])
+print(samples)
 
-### Problem 3.5: Store fixed information using a tuple
+removed = samples.pop() # Remove the last item
+print(removed)
+del samples[0]          # Delete the first item
+print(samples.count("S2"))
+print(len(samples))
 
-Store a sample ID, a length value and a DNA string in a tuple. Retrieve the ID, remaining values and tuple length.
+samples.reverse()
+print(samples)
+```
 
-**Solution:** [05_tuples.py](03-data-structures/05_tuples.py)
+**Execution** (from the course directory):
 
-Run: `python3 03-data-structures/05_tuples.py`
+```bash
+python3 03-data-structures/02_list_operations.py
+```
 
-**Expected result:** sample_01; (120, 'ATGC'); 3 items
+**Example output**
 
-### Problem 3.6: Compare gene annotations using sets
+```text
+['S1', 'S2', 'S3', 'S4', 'S5']
+S5
+1
+3
+['S4', 'S3', 'S2']
+```
 
-Use sets to compare two lists of example gene annotations. Find unique, shared and different terms.
+**Independent exercise.** Add a duplicate sample identifier and identify how many times it occurs before removing it.
 
-**Solution:** [06_compare_sets.py](03-data-structures/06_compare_sets.py)
+### Laboratory 3.3: Copy, concatenate and replace list elements
 
-Run: `python3 03-data-structures/06_compare_sets.py`
+**Objective.** Copy the list A, C, G, T. Replace the first two elements of the copy with N, append N to a new list, and clear the copy without changing the original.
 
-**Expected result:** Shared term: DNA repair.
+**Conceptual foundations and methodology.** A slice such as `bases[:]` creates a shallow copy. Assigning to a slice may change the length of a list, as replacing two elements with one does here. Concatenation creates a new list. A shallow copy is sufficient for immutable strings, but nested mutable objects may still be shared.
 
-### Problem 3.7: Store sequences by name using a dictionary
+**Implementation:** [03_copy_lists.py](03-data-structures/03_copy_lists.py)
 
-Store DNA motifs by name in a dictionary. Look up a motif, handle a missing key, add and update entries, and remove one entry.
+```python
+"""Copy, concatenate and replace list elements."""
 
-**Solution:** [07_sequence_dictionary.py](03-data-structures/07_sequence_dictionary.py)
+bases = ["A", "C", "G", "T"]
+copy_bases = bases[:]
+copy_bases[0:2] = ["N"]
+print(bases)       # Original stays unchanged
+print(copy_bases)  # ['N', 'G', 'T']
+print(bases + ["N"])
+copy_bases[:] = []
+print(copy_bases)  # []
+```
 
-Run: `python3 03-data-structures/07_sequence_dictionary.py`
+**Execution** (from the course directory):
 
-**Expected result:** Four entries remain.
+```bash
+python3 03-data-structures/03_copy_lists.py
+```
+
+**Example output**
+
+```text
+['A', 'C', 'G', 'T']
+['N', 'G', 'T']
+['A', 'C', 'G', 'T', 'N']
+[]
+```
+
+**Independent exercise.** Compare `copy_bases = bases` with `copy_bases = bases[:]` and observe how changing the copy affects the original.
+
+### Laboratory 3.4: Sort sequence lengths
+
+**Objective.** Sort the sequence lengths 300, 120, 450 and 200. Compare sorting a copy with sorting the original list.
+
+**Conceptual foundations and methodology.** `sorted()` returns a new sorted list; `.sort()` modifies the original. Numeric sorting orders by magnitude, while strings are sorted lexicographically. Sequence lengths must therefore be numeric values when computing ordered summaries.
+
+**Implementation:** [04_sort_lengths.py](03-data-structures/04_sort_lengths.py)
+
+```python
+"""Sort sequence lengths."""
+
+lengths = [300, 120, 450, 200]
+print(sorted(lengths))
+print(lengths)
+lengths.sort()
+print(lengths)
+print(sorted(["T", "G", "A", "C"]))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 03-data-structures/04_sort_lengths.py
+```
+
+**Example output**
+
+```text
+[120, 200, 300, 450]
+[300, 120, 450, 200]
+[120, 200, 300, 450]
+['A', 'C', 'G', 'T']
+```
+
+**Independent exercise.** Sort `["100", "20", "3"]`, then convert the elements to integers and sort again.
+
+### Laboratory 3.5: Store fixed information using a tuple
+
+**Objective.** Store a sample ID, a length value and a DNA string in a tuple. Retrieve the ID, remaining values and tuple length.
+
+**Conceptual foundations and methodology.** A tuple is an ordered, immutable container. It is useful for records whose fields should not be reassigned, or as a dictionary key when all components are hashable. Slicing a tuple produces another tuple.
+
+**Implementation:** [05_tuples.py](03-data-structures/05_tuples.py)
+
+```python
+"""Store fixed information using a tuple."""
+
+record = ("sample_01", 120, "ATGC")
+print(record[0])
+print(record[1:])
+print(len(record))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 03-data-structures/05_tuples.py
+```
+
+**Example output**
+
+```text
+sample_01
+(120, 'ATGC')
+3
+```
+
+**Independent exercise.** Store a genomic interval as `(chromosome, start, end)` and extract the chromosome and interval length under a stated coordinate convention.
+
+### Laboratory 3.6: Compare gene annotations using sets
+
+**Objective.** Use sets to compare two lists of example gene annotations. Find unique, shared and different terms.
+
+**Conceptual foundations and methodology.** A set contains distinct elements, making it useful for comparing annotation terms or gene identifiers. Union (`|`) combines members, intersection (`&`) selects shared members, and difference (`-`) selects members in one set but not the other. Sorting the result gives a reproducible display order.
+
+**Implementation:** [06_compare_sets.py](03-data-structures/06_compare_sets.py)
+
+```python
+"""Compare gene annotations using sets."""
+
+gene_a = {"DNA repair", "cell cycle", "DNA repair"}
+gene_b = {"DNA repair", "recombination"}
+
+print(sorted(gene_a))           # Duplicate removed
+print(sorted(gene_a | gene_b))  # All unique terms (union)
+print(sorted(gene_a & gene_b))  # Shared terms (intersection)
+print(sorted(gene_a - gene_b))  # Terms found only in gene_a
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 03-data-structures/06_compare_sets.py
+```
+
+**Example output**
+
+```text
+['DNA repair', 'cell cycle']
+['DNA repair', 'cell cycle', 'recombination']
+['DNA repair']
+['cell cycle']
+```
+
+**Independent exercise.** Define a third set of annotation terms and calculate the intersection of all three sets.
+
+### Laboratory 3.7: Store sequences by name using a dictionary
+
+**Objective.** Store DNA motifs by name in a dictionary. Look up a motif, handle a missing key, add and update entries, and remove one entry.
+
+**Conceptual foundations and methodology.** A dictionary maps unique keys to values. Indexing with a missing key raises `KeyError`, whereas `get()` can supply a default. Assigning an existing key replaces its value rather than creating a second entry. Dictionaries are a natural representation for sequence IDs and nucleotide strings.
+
+**Implementation:** [07_sequence_dictionary.py](03-data-structures/07_sequence_dictionary.py)
+
+```python
+"""Store sequences by name using a dictionary."""
+
+motifs = {"motif_1": "ATG", "motif_2": "TATA"}
+
+print(motifs["motif_1"])
+print("motif_3" in motifs)
+print(motifs.get("motif_3", "Not found"))
+
+motifs["motif_3"] = "CGCG"    # Add
+motifs["motif_1"] = "ATGC"    # Update
+motifs.update({"motif_4": "GGAA", "motif_5": "TTAA"})
+del motifs["motif_2"]
+
+print(len(motifs))
+print(list(motifs.keys()))
+print(list(motifs.values()))
+print(sorted(motifs))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 03-data-structures/07_sequence_dictionary.py
+```
+
+**Example output**
+
+```text
+ATG
+False
+Not found
+4
+['motif_1', 'motif_3', 'motif_4', 'motif_5']
+['ATGC', 'CGCG', 'GGAA', 'TTAA']
+['motif_1', 'motif_3', 'motif_4', 'motif_5']
+```
+
+**Independent exercise.** Add a new motif, retrieve its length, and test how the dictionary behaves when its identifier is assigned a different sequence.
 
 ## 4. Ifs and Loops
 
-Conditional statements let programs make decisions. Loops repeat a task without writing the same instructions many times.
+**Focus:** Control flow and sequence scanning.
 
-### Problem 4.1: Check whether a DNA sequence contains unknown bases
+**Learning objectives:** Construct branching logic and iterative searches, report positions, and distinguish early termination from skipping iterations.
 
-Check whether ATGCNNA contains N, a symbol for an unknown base. If it does, count the unknown bases.
+### Laboratory 4.1: Check whether a DNA sequence contains unknown bases
 
-**Solution:** [01_unknown_bases.py](04-ifs-and-loops/01_unknown_bases.py)
+**Objective.** Check whether ATGCNNA contains N, a symbol for an unknown base. If it does, count the unknown bases.
 
-Run: `python3 04-ifs-and-loops/01_unknown_bases.py`
+**Conceptual foundations and methodology.** An `if` statement evaluates a Boolean condition and executes its indented block only when the condition is true. Here `N` denotes an unknown or unspecified nucleotide. Counting unknown symbols provides a basic sequence-quality summary, but is not equivalent to a sequencing error estimate.
 
-**Expected result:** Unknown bases: 2
+**Implementation:** [01_unknown_bases.py](04-ifs-and-loops/01_unknown_bases.py)
 
-### Problem 4.2: Work with comparison and logical operators
+```python
+"""Check whether a DNA sequence contains unknown bases."""
 
-Practise equality, inequality, membership and logical operators with DNA strings. Compare two lists with the same contents using equality and identity.
+dna = "ATGCNNA"
 
-**Solution:** [02_logical_operators.py](04-ifs-and-loops/02_logical_operators.py)
+if "N" in dna:
+    print("Unknown bases:", dna.count("N"))
+else:
+    print("No unknown bases")
+```
 
-Run: `python3 04-ifs-and-loops/02_logical_operators.py`
+**Execution** (from the course directory):
 
-**Expected result:** Equal contents can belong to different objects.
+```bash
+python3 04-ifs-and-loops/01_unknown_bases.py
+```
 
-### Problem 4.3: Make a decision with more than two possibilities
+**Example output**
 
-Check atgnc for uppercase N, lowercase n or neither, using if, elif and else.
+```text
+Unknown bases: 2
+```
 
-**Solution:** [03_if_elif_else.py](04-ifs-and-loops/03_if_elif_else.py)
+**Independent exercise.** Calculate the fraction of unknown bases in `ACNNNGT` and report whether it exceeds 20%.
 
-Run: `python3 04-ifs-and-loops/03_if_elif_else.py`
+### Laboratory 4.2: Work with comparison and logical operators
 
-**Expected result:** Lowercase unknown base found.
+**Objective.** Practise equality, inequality, membership and logical operators with DNA strings. Compare two lists with the same contents using equality and identity.
 
-### Problem 4.4: Find every GT pattern using a while loop
+**Conceptual foundations and methodology.** Equality compares values, while `is` compares object identity. Membership tests whether an item or substring is present. Logical operators combine conditions; `and` requires both operands to be truthy, `or` requires at least one. String comparisons are case-sensitive unless normalised.
 
-Use a while loop to find every occurrence of GT in AGTCCGTAGT. Report zero-based positions.
+**Implementation:** [02_logical_operators.py](04-ifs-and-loops/02_logical_operators.py)
 
-**Solution:** [04_find_gt.py](04-ifs-and-loops/04_find_gt.py)
+```python
+"""Work with comparison and logical operators."""
 
-Run: `python3 04-ifs-and-loops/04_find_gt.py`
+dna = "ATGCN"
+print(len(dna) >= 5)
+print("A" == "a")
+print("AT" != "GC")
+print("A" < "C")
+print("AT" in dna)
+print("T" not in dna)
+print("A" in dna and "G" in dna)
+print("N" in dna or "n" in dna)
+print(not dna.islower())
 
-**Expected result:** 1, 5, 8
+alphabet = ["A", "C", "G", "T"]
+copy_alphabet = alphabet[:]
+print(alphabet == copy_alphabet)  # Same contents: True
+print(alphabet is copy_alphabet)  # Same object: False
+```
 
-### Problem 4.5: Measure several DNA sequences using a for loop
+**Execution** (from the course directory):
 
-Use a for loop to display the lengths of ATG, CGTAA and GGCC.
+```bash
+python3 04-ifs-and-loops/02_logical_operators.py
+```
 
-**Solution:** [05_sequence_lengths.py](04-ifs-and-loops/05_sequence_lengths.py)
+**Example output**
 
-Run: `python3 04-ifs-and-loops/05_sequence_lengths.py`
+```text
+True
+False
+True
+True
+True
+False
+True
+True
+True
+True
+False
+```
 
-**Expected result:** 3, 5, 4
+**Independent exercise.** Construct a condition that accepts a nonempty sequence containing only A, C, G and T.
 
-### Problem 4.6: Understand range and sequence positions
+### Laboratory 4.3: Make a decision with more than two possibilities
 
-Practise range with different start, stop and step values. Then print each base of ATGC with its zero-based position.
+**Objective.** Check atgnc for uppercase N, lowercase n or neither, using if, elif and else.
 
-**Solution:** [06_range_positions.py](04-ifs-and-loops/06_range_positions.py)
+**Conceptual foundations and methodology.** An `if`/`elif`/`else` chain executes only the first branch whose condition is true. Since strings are case-sensitive, the uppercase and lowercase checks differ. If both forms are present, the first branch takes precedence.
 
-Run: `python3 04-ifs-and-loops/06_range_positions.py`
+**Implementation:** [03_if_elif_else.py](04-ifs-and-loops/03_if_elif_else.py)
 
-**Expected result:** 0 A; 1 T; 2 G; 3 C
+```python
+"""Make a decision with more than two possibilities."""
 
-### Problem 4.7: Detect unexpected protein characters
+dna = "atgnc"
 
-Check MKTQJXA against the 20 standard amino-acid letters and report any other characters and their positions.
+if "N" in dna:
+    print("Uppercase unknown base found")
+elif "n" in dna:
+    print("Lowercase unknown base found")
+else:
+    print("No unknown base found")
+```
 
-**Solution:** [07_validate_protein.py](04-ifs-and-loops/07_validate_protein.py)
+**Execution** (from the course directory):
 
-Run: `python3 04-ifs-and-loops/07_validate_protein.py`
+```bash
+python3 04-ifs-and-loops/03_if_elif_else.py
+```
 
-**Expected result:** J at 4; X at 5 (X may represent an unknown residue).
+**Example output**
 
-### Problem 4.8: Stop a loop at the first unexpected character
+```text
+Lowercase unknown base found
+```
 
-Scan MKTQJXA and stop as soon as a character outside the 20 standard amino acids is found.
+**Independent exercise.** Test a sequence containing both `N` and `n`; then normalise case and replace the branching logic with a single test.
 
-**Solution:** [08_break_loop.py](04-ifs-and-loops/08_break_loop.py)
+### Laboratory 4.4: Find every GT pattern using a while loop
 
-Run: `python3 04-ifs-and-loops/08_break_loop.py`
+**Objective.** Use a while loop to find every occurrence of GT in AGTCCGTAGT. Report zero-based positions.
 
-**Expected result:** First unexpected character: J
+**Conceptual foundations and methodology.** `find()` returns an offset or the sentinel `-1`. The loop restarts the search one character beyond the previous hit, allowing overlapping occurrences to be detected. Each iteration advances the start position, which guarantees termination on a finite string.
 
-### Problem 4.9: Skip unwanted characters using continue
+**Implementation:** [04_find_gt.py](04-ifs-and-loops/04_find_gt.py)
 
-Practise continue by skipping nonstandard characters in the toy protein MKTQJXA. Do not use this as a real biological cleaning rule without justification.
+```python
+"""Find every GT pattern using a while loop."""
 
-**Solution:** [09_continue_loop.py](04-ifs-and-loops/09_continue_loop.py)
+dna = "AGTCCGTAGT"
+position = dna.find("GT")
 
-Run: `python3 04-ifs-and-loops/09_continue_loop.py`
+while position != -1:
+    print("GT found at position", position)
+    position = dna.find("GT", position + 1)
+```
 
-**Expected result:** MKTQA
+**Execution** (from the course directory):
 
-### Problem 4.10: Find prime numbers using a nested loop
+```bash
+python3 04-ifs-and-loops/04_find_gt.py
+```
 
-Use nested loops to find all prime numbers from 2 to 14.
+**Example output**
 
-**Solution:** [10_prime_numbers.py](04-ifs-and-loops/10_prime_numbers.py)
+```text
+GT found at position 1
+GT found at position 5
+GT found at position 8
+```
 
-Run: `python3 04-ifs-and-loops/10_prime_numbers.py`
+**Independent exercise.** Find every occurrence of `AA` in `AAAAA`, including overlaps, and compare with `count()`.
 
-**Expected result:** 2, 3, 5, 7, 11, 13
+### Laboratory 4.5: Measure several DNA sequences using a for loop
 
-### Problem 4.11: Leave a placeholder for future code
+**Objective.** Use a for loop to display the lengths of ATG, CGTAA and GGCC.
 
-Create an if statement that checks for the absence of TAA in ATGC. Use pass as a placeholder for code to be added later.
+**Conceptual foundations and methodology.** A `for` loop retrieves one item at a time from a collection. Applying the same calculation to every sequence avoids repetitive code and supports reproducible summaries. The example reports length for each record rather than pooling the sequences.
 
-**Solution:** [11_pass_statement.py](04-ifs-and-loops/11_pass_statement.py)
+**Implementation:** [05_sequence_lengths.py](04-ifs-and-loops/05_sequence_lengths.py)
 
-Run: `python3 04-ifs-and-loops/11_pass_statement.py`
+```python
+"""Measure several DNA sequences using a for loop."""
 
-**Expected result:** No printed output; pass does nothing.
+sequences = ["ATG", "CGTAA", "GGCC"]
+
+for dna in sequences:
+    print(dna, len(dna))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/05_sequence_lengths.py
+```
+
+**Example output**
+
+```text
+ATG 3
+CGTAA 5
+GGCC 4
+```
+
+**Independent exercise.** Calculate the total length and mean length of the three sequences using a running sum.
+
+### Laboratory 4.6: Understand range and sequence positions
+
+**Objective.** Practise range with different start, stop and step values. Then print each base of ATGC with its zero-based position.
+
+**Conceptual foundations and methodology.** `range(start, stop, step)` generates integer positions with an exclusive stop. Using `range(len(dna))` visits every valid index. Unlike direct iteration over characters, this gives explicit access to the position, which is essential for reporting motifs and sequence anomalies.
+
+**Implementation:** [06_range_positions.py](04-ifs-and-loops/06_range_positions.py)
+
+```python
+"""Understand range and sequence positions."""
+
+print(list(range(4)))
+print(list(range(2, 6)))
+print(list(range(0, 9, 3)))
+
+dna = "ATGC"
+for i in range(len(dna)):
+    print(i, dna[i])
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/06_range_positions.py
+```
+
+**Example output**
+
+```text
+[0, 1, 2, 3]
+[2, 3, 4, 5]
+[0, 3, 6]
+0 A
+1 T
+2 G
+3 C
+```
+
+**Independent exercise.** Use `range(1, len(dna), 2)` to print the bases at indices 1 and 3 of `ATGC`.
+
+### Laboratory 4.7: Detect unexpected protein characters
+
+**Objective.** Check MKTQJXA against the 20 standard amino-acid letters and report any other characters and their positions.
+
+**Conceptual foundations and methodology.** Membership in a defined alphabet provides an explicit validation rule. The exercise uses the 20 canonical amino-acid letters; `X` can indicate an unknown residue and `J` an ambiguous residue in some conventions. A character outside the selected alphabet is not necessarily biologically impossible.
+
+**Implementation:** [07_validate_protein.py](04-ifs-and-loops/07_validate_protein.py)
+
+```python
+"""Detect unexpected protein characters."""
+
+protein = "MKTQJXA"
+standard_amino_acids = "ACDEFGHIKLMNPQRSTVWY"
+
+for i in range(len(protein)):
+    if protein[i] not in standard_amino_acids:
+        print(protein[i], "at position", i)
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/07_validate_protein.py
+```
+
+**Example output**
+
+```text
+J at position 4
+X at position 5
+```
+
+**Independent exercise.** Modify the validator to allow `X` while still reporting other characters outside the selected alphabet.
+
+### Laboratory 4.8: Stop a loop at the first unexpected character
+
+**Objective.** Scan MKTQJXA and stop as soon as a character outside the 20 standard amino acids is found.
+
+**Conceptual foundations and methodology.** `break` terminates the nearest enclosing loop. Python loop `else` executes when the loop finishes without a break, including when the iterable is empty. This pattern can distinguish a complete validation scan from an early termination.
+
+**Implementation:** [08_break_loop.py](04-ifs-and-loops/08_break_loop.py)
+
+```python
+"""Stop a loop at the first unexpected character."""
+
+protein = "MKTQJXA"
+allowed = "ACDEFGHIKLMNPQRSTVWY"
+
+for base in protein:
+    if base not in allowed:
+        print("First unexpected character:", base)
+        break
+else:
+    print("All characters are standard amino acids")
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/08_break_loop.py
+```
+
+**Example output**
+
+```text
+First unexpected character: J
+```
+
+**Independent exercise.** Run the validator with `MKTQA` and an empty string, and explain why the loop-else branch executes in both cases.
+
+### Laboratory 4.9: Skip unwanted characters using continue
+
+**Objective.** Practise continue by skipping nonstandard characters in the toy protein MKTQJXA. Do not use this as a real biological cleaning rule without justification.
+
+**Conceptual foundations and methodology.** `continue` skips the remaining statements in the current iteration but does not terminate the loop. The example constructs a new string from accepted characters. Deleting residues changes sequence length and coordinates, so biological data cleaning must not silently remove symbols without justification.
+
+**Implementation:** [09_continue_loop.py](04-ifs-and-loops/09_continue_loop.py)
+
+```python
+"""Skip unwanted characters using continue."""
+
+protein = "MKTQJXA"
+allowed = "ACDEFGHIKLMNPQRSTVWY"
+cleaned = ""
+
+for amino_acid in protein:
+    if amino_acid not in allowed:
+        continue
+    cleaned += amino_acid
+
+print(cleaned)
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/09_continue_loop.py
+```
+
+**Example output**
+
+```text
+MKTQA
+```
+
+**Independent exercise.** Instead of deleting unexpected symbols, replace them with `X` and preserve the original sequence length.
+
+### Laboratory 4.10: Find prime numbers using a nested loop
+
+**Objective.** Use nested loops to find all prime numbers from 2 to 14.
+
+**Conceptual foundations and methodology.** The outer loop proposes a candidate integer and the inner loop searches for a divisor. If any divides the candidate exactly, `break` prevents the loop-else branch from executing. This exercise illustrates nested loops and early stopping, patterns also used in sequence comparisons.
+
+**Implementation:** [10_prime_numbers.py](04-ifs-and-loops/10_prime_numbers.py)
+
+```python
+"""Find prime numbers using a nested loop."""
+
+for number in range(2, 15):
+    for divisor in range(2, number):
+        if number % divisor == 0:
+            break
+    else:
+        print(number)
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/10_prime_numbers.py
+```
+
+**Example output**
+
+```text
+2
+3
+5
+7
+11
+13
+```
+
+**Independent exercise.** Extend the range to 30 and compare the output with a hand-written list of prime numbers.
+
+### Laboratory 4.11: Leave a placeholder for future code
+
+**Objective.** Create an if statement that checks for the absence of TAA in ATGC. Use pass as a placeholder for code to be added later.
+
+**Conceptual foundations and methodology.** `pass` is a syntactically valid no-operation statement. It does not skip an iteration or terminate a loop. It can reserve a code block during development, but a production analysis should not silently omit required processing.
+
+**Implementation:** [11_pass_statement.py](04-ifs-and-loops/11_pass_statement.py)
+
+```python
+"""Leave a placeholder for future code."""
+
+dna = "ATGC"
+if "TAA" not in dna:
+    pass  # Add a suitable action later
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 04-ifs-and-loops/11_pass_statement.py
+```
+
+**Example output**
+
+```text
+No output (the pass statement performs no operation).
+```
+
+**Independent exercise.** Replace `pass` with a message stating that the motif TAA was not found.
 
 ## 5. Functions
 
-A function groups instructions into a reusable block. It can receive arguments, perform a calculation and return a result.
+**Focus:** Reusable sequence-analysis routines.
 
-### Problem 5.1: Create a reusable GC content function
+**Learning objectives:** Define parameters and return values; compare GC-content conventions; implement reading-frame and strand operations.
 
-Write a reusable function to calculate GC content using only known A, C, G and T bases in the denominator. Try ATGCNN and GGCC.
+### Laboratory 5.1: Create a reusable GC content function
 
-**Solution:** [01_gc_content_function.py](05-functions/01_gc_content_function.py)
+**Objective.** Write a reusable function to calculate GC content using only known A, C, G and T bases in the denominator. Try ATGCNN and GGCC.
 
-Run: `python3 05-functions/01_gc_content_function.py`
+**Conceptual foundations and methodology.** A function separates inputs, calculation and returned output. This version defines GC percentage among known A/C/G/T positions, unlike the earlier full-length definition. For `ATGCNN`, the known-base denominator is 4, giving 50%; dividing by all six positions would instead give 33.33%. Returning `None` for no known bases avoids an undefined percentage.
 
-**Expected result:** 50.0 and 100.0; return None if no known bases.
+**Implementation:** [01_gc_content_function.py](05-functions/01_gc_content_function.py)
 
-### Problem 5.2: Understand local and global variables
+```python
+"""Create a reusable GC content function."""
 
-Write a function to measure the length of ATGC. Store the length in a local variable and return it to the caller.
+def gc_content(dna):
+    """Return GC percentage among known A, C, G and T bases."""
+    dna = dna.upper()
+    known_bases = sum(dna.count(base) for base in "ACGT")
+    if known_bases == 0:
+        return None
+    return 100 * (dna.count("G") + dna.count("C")) / known_bases
 
-**Solution:** [02_variable_scope.py](05-functions/02_variable_scope.py)
+print(gc_content("ATGCNN"))
+print(gc_content("GGCC"))
+```
 
-Run: `python3 05-functions/02_variable_scope.py`
+**Execution** (from the course directory):
 
-**Expected result:** 4
+```bash
+python3 05-functions/01_gc_content_function.py
+```
 
-### Problem 5.3: Check for an in-frame stop codon
+**Example output**
 
-Write a function to check ATGCCCTAA for an in-frame TAA, TAG or TGA stop codon. Test the three forward reading frames.
+```text
+50.0
+100.0
+```
 
-**Solution:** [03_stop_codons.py](05-functions/03_stop_codons.py)
+**Independent exercise.** Test `NNNN`, lowercase `ggcc`, and `ATGCNN`; explain why `None` is preferable to a fabricated zero for the first input.
 
-Run: `python3 05-functions/03_stop_codons.py`
+### Laboratory 5.2: Understand local and global variables
 
-**Expected result:** True, False, False
+**Objective.** Write a function to measure the length of ATGC. Store the length in a local variable and return it to the caller.
 
-### Problem 5.4: Reverse a DNA sequence
+**Conceptual foundations and methodology.** A local variable exists within its function call. The parameter receives the supplied sequence and `return` passes the result back to the caller. This differs from `print()`, which displays a value but does not return it for subsequent calculations.
 
-Reverse ATGC using slicing. Also select every second base of ATGCCG.
+**Implementation:** [02_variable_scope.py](05-functions/02_variable_scope.py)
 
-**Solution:** [04_reverse_sequence.py](05-functions/04_reverse_sequence.py)
+```python
+"""Understand local and global variables."""
 
-Run: `python3 05-functions/04_reverse_sequence.py`
+sequence = "ATGC"
 
-**Expected result:** CGTA and AGC
+def sequence_length(dna):
+    number_of_bases = len(dna)
+    return number_of_bases
 
-### Problem 5.5: Understand list comprehensions, split and join
+print(sequence_length(sequence))
+```
 
-Use a list comprehension to measure ATG, GGCC and ATGCGA and keep lengths of at least four. Practise splitting and joining text.
+**Execution** (from the course directory):
 
-**Solution:** [05_list_comprehensions.py](05-functions/05_list_comprehensions.py)
+```bash
+python3 05-functions/02_variable_scope.py
+```
 
-Run: `python3 05-functions/05_list_comprehensions.py`
+**Example output**
 
-**Expected result:** Lengths: [3, 4, 6]; filtered: [4, 6].
+```text
+4
+```
 
-### Problem 5.6: Find the complement and reverse complement of DNA
+**Independent exercise.** Use the returned lengths of two sequences to calculate their combined length outside the function.
 
-Write functions that find the complement and reverse complement of ATGC using A–T and C–G pairing.
+### Laboratory 5.3: Check for an in-frame stop codon
 
-**Solution:** [06_reverse_complement.py](05-functions/06_reverse_complement.py)
+**Objective.** Write a function to check ATGCCCTAA for an in-frame TAA, TAG or TGA stop codon. Test the three forward reading frames.
 
-Run: `python3 05-functions/06_reverse_complement.py`
+**Conceptual foundations and methodology.** Codons are triplets. The loop advances by three bases from a frame offset of 0, 1 or 2 and excludes incomplete terminal codons. Under the standard genetic code, TAA, TAG and TGA are stop codons. A stop-codon test alone is not an ORF detector: start position, orientation and genetic code also matter.
 
-**Expected result:** TACG and GCAT
+**Implementation:** [03_stop_codons.py](05-functions/03_stop_codons.py)
 
-### Problem 5.7: Use a translation table to complement DNA
+```python
+"""Check for an in-frame stop codon."""
 
-Use a character translation table to complement AtGcN while retaining the original letter case.
+def has_stop_codon(dna, frame=0):
+    stop_codons = {"TAA", "TAG", "TGA"}
+    dna = dna.upper()
+    for i in range(frame, len(dna) - 2, 3):
+        codon = dna[i:i + 3]
+        if codon in stop_codons:
+            return True
+    return False
 
-**Solution:** [07_translation_table.py](05-functions/07_translation_table.py)
+sequence = "ATGCCCTAA"
+print(has_stop_codon(sequence))
+print(has_stop_codon(sequence, 1))
+print(has_stop_codon(frame=2, dna=sequence))
+```
 
-Run: `python3 05-functions/07_translation_table.py`
+**Execution** (from the course directory):
 
-**Expected result:** TaCgN
+```bash
+python3 05-functions/03_stop_codons.py
+```
 
-### Problem 5.8: Pass a variable number of arguments
+**Example output**
 
-Write a function that accepts any number of DNA sequences and returns their combined length. Test ATG, GGCC and TA.
+```text
+True
+False
+False
+```
 
-**Solution:** [08_variable_arguments.py](05-functions/08_variable_arguments.py)
+**Independent exercise.** List the codons in each of the three frames of `ATGCCCTAA`, then verify the function results.
 
-Run: `python3 05-functions/08_variable_arguments.py`
+### Laboratory 5.4: Reverse a DNA sequence
 
-**Expected result:** 9
+**Objective.** Reverse ATGC using slicing. Also select every second base of ATGCCG.
+
+**Conceptual foundations and methodology.** The third slice parameter specifies step size. A step of `-1` reverses the sequence; a step of `2` selects alternating positions. Reversal alone does not produce the opposite DNA strand in 5′ to 3′ orientation; a complement is also required.
+
+**Implementation:** [04_reverse_sequence.py](05-functions/04_reverse_sequence.py)
+
+```python
+"""Reverse a DNA sequence."""
+
+def reverse_sequence(dna):
+    return dna[::-1]
+
+print(reverse_sequence("ATGC"))
+print("ATGCCG"[::2])
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 05-functions/04_reverse_sequence.py
+```
+
+**Example output**
+
+```text
+CGTA
+AGC
+```
+
+**Independent exercise.** Reverse `ACGTTA` and compare the result with its reverse complement.
+
+### Laboratory 5.5: Understand list comprehensions, split and join
+
+**Objective.** Use a list comprehension to measure ATG, GGCC and ATGCGA and keep lengths of at least four. Practise splitting and joining text.
+
+**Conceptual foundations and methodology.** A list comprehension combines iteration and an optional condition to create a list. `split()` tokenises a string; `join()` constructs a string by placing a separator between items. These operations are common when parsing identifiers and assembling sequence fragments.
+
+**Implementation:** [05_list_comprehensions.py](05-functions/05_list_comprehensions.py)
+
+```python
+"""Understand list comprehensions, split and join."""
+
+lengths = [len(dna) for dna in ["ATG", "GGCC", "ATGCGA"]]
+long_lengths = [length for length in lengths if length >= 4]
+print(lengths)
+print(long_lengths)
+
+words = "sample1 ATGC".split()
+print(words)
+print("".join(["A", "T", "G", "C"]))
+print("-".join(words))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 05-functions/05_list_comprehensions.py
+```
+
+**Example output**
+
+```text
+[3, 4, 6]
+[4, 6]
+['sample1', 'ATGC']
+ATGC
+sample1-ATGC
+```
+
+**Independent exercise.** Rewrite the length-filtering comprehension using a standard for loop and compare the two results.
+
+### Laboratory 5.6: Find the complement and reverse complement of DNA
+
+**Objective.** Write functions that find the complement and reverse complement of ATGC using A–T and C–G pairing.
+
+**Conceptual foundations and methodology.** Complementation uses the A–T and C–G pairing rules. Because DNA strands are antiparallel, the reverse complement is obtained by complementing and reversing the sequence. This implementation accepts A/C/G/T/N after case normalisation; other ambiguity symbols require an extended mapping.
+
+**Implementation:** [06_reverse_complement.py](05-functions/06_reverse_complement.py)
+
+```python
+"""Find the complement and reverse complement of DNA."""
+
+def complement(dna):
+    pairs = {"A": "T", "T": "A", "C": "G", "G": "C", "N": "N"}
+    letters = [pairs[base] for base in dna.upper()]
+    return "".join(letters)
+
+def reverse_complement(dna):
+    return complement(dna)[::-1]
+
+print(complement("ATGC"))
+print(reverse_complement("ATGC"))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 05-functions/06_reverse_complement.py
+```
+
+**Example output**
+
+```text
+TACG
+GCAT
+```
+
+**Independent exercise.** Verify that applying the reverse-complement function twice restores `AAGTCN`.
+
+### Laboratory 5.7: Use a translation table to complement DNA
+
+**Objective.** Use a character translation table to complement AtGcN while retaining the original letter case.
+
+**Conceptual foundations and methodology.** `str.maketrans()` constructs a character mapping that `translate()` applies to every character. Separate entries for uppercase and lowercase preserve case. Unmapped characters remain unchanged, so translation is not a validation procedure.
+
+**Implementation:** [07_translation_table.py](05-functions/07_translation_table.py)
+
+```python
+"""Use a translation table to complement DNA."""
+
+def complement(dna):
+    table = str.maketrans("ACGTNacgtn", "TGCANtgcan")
+    return dna.translate(table)
+
+print(complement("AtGcN"))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 05-functions/07_translation_table.py
+```
+
+**Example output**
+
+```text
+TaCgN
+```
+
+**Independent exercise.** Add mappings for the IUPAC ambiguity symbols R and Y and test the updated translation table.
+
+### Laboratory 5.8: Pass a variable number of arguments
+
+**Objective.** Write a function that accepts any number of DNA sequences and returns their combined length. Test ATG, GGCC and TA.
+
+**Conceptual foundations and methodology.** A parameter written as `*sequences` collects positional arguments into a tuple. The function can therefore receive a variable number of sequence strings. An accumulator starts at zero and adds each sequence length.
+
+**Implementation:** [08_variable_arguments.py](05-functions/08_variable_arguments.py)
+
+```python
+"""Pass a variable number of arguments."""
+
+def total_length(*sequences):
+    total = 0
+    for dna in sequences:
+        total += len(dna)
+    return total
+
+print(total_length("ATG", "GGCC", "TA"))
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 05-functions/08_variable_arguments.py
+```
+
+**Example output**
+
+```text
+9
+```
+
+**Independent exercise.** Call the function with no arguments, one argument and four arguments; explain the zero-argument result.
 
 ## 6. Modules and Packages
 
-A module is a Python file containing reusable code. A package groups related modules into a directory structure.
+**Focus:** Modular software organisation.
 
-### Problem 6.1: Save a useful DNA function in a module
+**Learning objectives:** Separate computational functions from calling scripts and explain module imports and package namespaces.
 
-Save a GC content function in a module and call it from another Python file. Try importing the entire module and importing just the function.
+### Laboratory 6.1: Save a useful DNA function in a module
 
-**Solution:** [analyse.py](06-modules-and-packages/analyse.py) and [dna_tools.py](06-modules-and-packages/dna_tools.py)
+**Objective.** Save a GC content function in a module and call it from another Python file. Try importing the entire module and importing just the function.
 
-Run: `python3 06-modules-and-packages/analyse.py`
+**Conceptual foundations and methodology.** Importing a module gives access to definitions stored in another file. A qualified call such as `dna_tools.gc_content()` retains the module namespace; `from dna_tools import gc_content` binds the function name directly. Both use the same implementation, which divides by full sequence length.
 
-**Expected result:** 50.0 with either import.
+**Implementation:** [analyse.py](06-modules-and-packages/analyse.py) and [dna_tools.py](06-modules-and-packages/dna_tools.py)
 
-### Problem 6.2: Find where Python looks for modules
+```python
+"""Save a useful DNA function in a module."""
 
-Display the locations where Python searches for modules using sys.path.
+import dna_tools
 
-**Solution:** [02_module_search_path.py](06-modules-and-packages/02_module_search_path.py)
+print(dna_tools.gc_content("ATGC"))
 
-Run: `python3 06-modules-and-packages/02_module_search_path.py`
+# Another way: import only the function.
+from dna_tools import gc_content
 
-**Expected result:** The paths depend on your computer.
+print(gc_content("ATGC"))
+```
 
-### Problem 6.3: Organise reusable code into a package
+Supporting module:
 
-Place the GC content function inside a bioseq package and import it in a separate script. Test it on GGCA.
+```python
+"""Reusable DNA functions for Problem 6.1."""
 
-**Solution:** [03_analyse_package.py](06-modules-and-packages/03_analyse_package.py) and [bioseq package](06-modules-and-packages/bioseq/)
+def gc_content(dna):
+    dna = dna.upper()
+    if not dna:
+        return None
+    return 100 * (dna.count("G") + dna.count("C")) / len(dna)
+```
 
-Run: `python3 06-modules-and-packages/03_analyse_package.py`
+**Execution** (from the course directory):
 
-**Expected result:** 75.0
+```bash
+python3 06-modules-and-packages/analyse.py
+```
+
+**Example output**
+
+```text
+50.0
+50.0
+```
+
+**Independent exercise.** Add a sequence-length function to `dna_tools.py` and import it using both approaches.
+
+### Laboratory 6.2: Find where Python looks for modules
+
+**Objective.** Display the locations where Python searches for modules using sys.path.
+
+**Conceptual foundations and methodology.** `sys.path` is the ordered list of locations consulted when Python resolves imports. Its contents depend on the interpreter, environment and script location. Prefer a deliberate package structure or virtual environment over modifying the path globally.
+
+**Implementation:** [02_module_search_path.py](06-modules-and-packages/02_module_search_path.py)
+
+```python
+"""Find where Python looks for modules."""
+
+import sys
+
+print(sys.path)
+# If needed, append the actual folder containing your module:
+# sys.path.append("/path/to/my/modules")
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 06-modules-and-packages/02_module_search_path.py
+```
+
+**Example output**
+
+The script prints a list of module search paths. Paths are environment-specific.
+
+**Independent exercise.** Compare the printed search path when running in an activated virtual environment and outside it.
+
+### Laboratory 6.3: Organise reusable code into a package
+
+**Objective.** Place the GC content function inside a bioseq package and import it in a separate script. Test it on GGCA.
+
+**Conceptual foundations and methodology.** A package groups related modules under a common namespace. The `bioseq` directory contains `__init__.py` and `dna_tools.py`; the dotted import identifies a specific module within the package. The GC implementation in this lesson uses the full length as denominator.
+
+**Implementation:** [03_analyse_package.py](06-modules-and-packages/03_analyse_package.py) and [bioseq package](06-modules-and-packages/bioseq/)
+
+```python
+"""Organise reusable code into a package."""
+
+from bioseq.dna_tools import gc_content
+
+print(gc_content("GGCA"))
+```
+
+Supporting module:
+
+```python
+"""DNA utilities used in Problem 6.3."""
+
+def gc_content(dna):
+    dna = dna.upper()
+    if not dna:
+        return None
+    return 100 * (dna.count("G") + dna.count("C")) / len(dna)
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 06-modules-and-packages/03_analyse_package.py
+```
+
+**Example output**
+
+```text
+75.0
+```
+
+**Independent exercise.** Add a complement function to the package and import it from the analysis script.
 
 ## 7. Communicating with the Outside
 
-Real genomic datasets are usually too large to enter manually. Python can read files, store results, receive terminal arguments and communicate with other programs.
+**Focus:** File processing and command-line workflows.
 
-### Problem 7.1: Write, read and append to a text file
+**Learning objectives:** Read and write text and FASTA records, handle input errors, filter records and connect command-line processes.
 
-Write ATGC into a text file, append GGCC on another line, and read the file back.
+### Laboratory 7.1: Write, read and append to a text file
 
-**Solution:** [01_write_read_append.py](07-communicating-with-the-outside/01_write_read_append.py)
+**Objective.** Write ATGC into a text file, append GGCC on another line, and read the file back.
 
-Run: `python3 07-communicating-with-the-outside/01_write_read_append.py`
+**Conceptual foundations and methodology.** File modes determine how data are accessed: `w` creates or truncates, `a` appends and `r` reads. A `with` block closes the file automatically. `Path(__file__).resolve().parent` anchors the file path to the script location rather than the current terminal directory.
 
-**Expected result:** ATGC and GGCC on separate lines.
+**Implementation:** [01_write_read_append.py](07-communicating-with-the-outside/01_write_read_append.py)
 
-### Problem 7.2: Read lines and move back to the beginning of a file
+```python
+"""Write, read and append to a text file."""
 
-Use the file from Problem 7.1. Read the first line, return to the beginning, and print each line.
+from pathlib import Path
 
-**Solution:** [02_read_lines.py](07-communicating-with-the-outside/02_read_lines.py)
+folder = Path(__file__).resolve().parent
 
-Run: `python3 07-communicating-with-the-outside/02_read_lines.py`
+with open(folder / "sequence.txt", "w", encoding="utf-8") as file:
+    file.write("ATGC\n")
 
-**Expected result:** ATGC, ATGC, GGCC
+with open(folder / "sequence.txt", "a", encoding="utf-8") as file:
+    file.write("GGCC\n")
 
-Run Problem 7.1 first to create the text file.
+with open(folder / "sequence.txt", "r", encoding="utf-8") as file:
+    print(file.read(), end="")
+```
 
-### Problem 7.3: Handle a missing file
+**Execution** (from the course directory):
 
-Attempt to open a file that does not exist and display a helpful message instead of a traceback.
+```bash
+python3 07-communicating-with-the-outside/01_write_read_append.py
+```
 
-**Solution:** [03_missing_file.py](07-communicating-with-the-outside/03_missing_file.py)
+**Example output**
 
-Run: `python3 07-communicating-with-the-outside/03_missing_file.py`
+```text
+ATGC
+GGCC
+```
 
-**Expected result:** The requested file was not found.
+**Independent exercise.** Append a third sequence on a new line and confirm that all three records are retained.
 
-### Problem 7.4: Read DNA sequences from a FASTA file
+### Laboratory 7.2: Read lines and move back to the beginning of a file
 
-Read the supplied sample.fa file. Join multiline sequences and store each sequence with its identifier in a dictionary. Print the sequences and lengths.
+**Objective.** Use the file from Problem 7.1. Read the first line, return to the beginning, and print each line.
 
-**Solution:** [04_read_fasta.py](07-communicating-with-the-outside/04_read_fasta.py)
+**Conceptual foundations and methodology.** A file object maintains a cursor. `readline()` advances it by one line; `seek(0)` resets it to the beginning. Iterating over the file then reads each line in order. The first sequence is displayed twice here because it is read before and after the reset.
 
-Run: `python3 07-communicating-with-the-outside/04_read_fasta.py`
+**Implementation:** [02_read_lines.py](07-communicating-with-the-outside/02_read_lines.py)
 
-**Expected result:** sample_1 ATGCGGTA 8; sample_2 CCGGTTAA 8.
+```python
+"""Read lines and move back to the beginning of a file."""
 
-Input: [sample.fa](07-communicating-with-the-outside/sample.fa). A FASTA header begins with `>` and sequence lines follow it.
+from pathlib import Path
 
-### Problem 7.5: Read a filename from the command line
+folder = Path(__file__).resolve().parent
 
-Write a program that accepts a filename from the terminal and prints its contents. Handle missing arguments and file errors.
+with open(folder / "sequence.txt", encoding="utf-8") as file:
+    print(file.readline().strip())
+    file.seek(0)
+    for line in file:
+        print(line.strip())
+```
 
-**Solution:** [show_file.py](07-communicating-with-the-outside/show_file.py)
+Run Laboratory 7.1 first to create `sequence.txt`.
 
-Run: `python3 07-communicating-with-the-outside/show_file.py 07-communicating-with-the-outside/sample.fa`
+**Execution** (from the course directory):
 
-**Expected result:** The contents of sample.fa.
+```bash
+python3 07-communicating-with-the-outside/02_read_lines.py
+```
 
-### Problem 7.6: Filter FASTA records using command-line options
+**Example output**
 
-Write a command-line program that keeps FASTA sequences at or above a chosen minimum length. Add a help option using getopt.
+```text
+ATGC
+ATGC
+GGCC
+```
 
-**Solution:** [filter_fasta.py](07-communicating-with-the-outside/filter_fasta.py)
+**Independent exercise.** Remove `seek(0)` and predict which lines will be displayed.
 
-Run: `python3 07-communicating-with-the-outside/filter_fasta.py -l 8 07-communicating-with-the-outside/sample.fa`
+### Laboratory 7.3: Handle a missing file
 
-**Expected result:** Both sample sequences pass a minimum length of 8.
+**Objective.** Attempt to open a file that does not exist and display a helpful message instead of a traceback.
 
-For help, run `python3 07-communicating-with-the-outside/filter_fasta.py -h`.
+**Conceptual foundations and methodology.** Exception handling separates expected failures from successful execution. `FileNotFoundError` is a specific exception for an absent path. Catching this exception provides a useful message without suppressing unrelated errors such as programming mistakes.
 
-### Problem 7.7: Use standard input, output and error streams
+**Implementation:** [03_missing_file.py](07-communicating-with-the-outside/03_missing_file.py)
 
-Read a DNA sequence from standard input and print its length to standard output. Send an error to standard error when input is empty.
+```python
+"""Handle a missing file."""
 
-**Solution:** [read_sequence.py](07-communicating-with-the-outside/read_sequence.py)
+from pathlib import Path
 
-Run: `printf 'ATGC' | python3 07-communicating-with-the-outside/read_sequence.py`
+folder = Path(__file__).resolve().parent
 
-**Expected result:** Length: 4 for ATGC.
+try:
+    with open(folder / "missing.fa", encoding="utf-8") as file:
+        print(file.read())
+except FileNotFoundError:
+    print("The requested file was not found.")
+```
 
-### Problem 7.8: Run an external program from Python
+**Execution** (from the course directory):
 
-Run the external ls command from Python using subprocess and display its return code.
+```bash
+python3 07-communicating-with-the-outside/03_missing_file.py
+```
 
-**Solution:** [08_external_program.py](07-communicating-with-the-outside/08_external_program.py)
+**Example output**
 
-Run: `python3 07-communicating-with-the-outside/08_external_program.py`
+```text
+The requested file was not found.
+```
 
-**Expected result:** Return code 0 on success (Linux/macOS).
+**Independent exercise.** Create the missing file temporarily and rerun the script to observe the successful branch.
+
+### Laboratory 7.4: Read DNA sequences from a FASTA file
+
+**Objective.** Read the supplied sample.fa file. Join multiline sequences and store each sequence with its identifier in a dictionary. Print the sequences and lengths.
+
+**Conceptual foundations and methodology.** A FASTA header begins with `>` and is followed by one or more sequence lines. The parser uses the first whitespace-delimited header token as its identifier, appends subsequent lines to that record and rejects duplicate identifiers. Blank lines are ignored. The resulting dictionary preserves record boundaries; it does not validate the biological alphabet.
+
+**Implementation:** [04_read_fasta.py](07-communicating-with-the-outside/04_read_fasta.py)
+
+```python
+"""Read DNA sequences from a FASTA file."""
+
+from pathlib import Path
+
+folder = Path(__file__).resolve().parent
+
+sequences = {}
+name = None
+
+with open(folder / "sample.fa", encoding="utf-8") as file:
+    for line in file:
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith(">"):
+            name = line[1:].split()[0]
+            if name in sequences:
+                raise ValueError("Duplicate FASTA identifier: " + name)
+            sequences[name] = ""
+        elif name is None:
+            raise ValueError("Sequence appears before a FASTA header")
+        else:
+            sequences[name] += line
+
+for name, dna in sequences.items():
+    print(name, dna, len(dna))
+```
+
+Run `python3 generate_demo_data.py` before this laboratory.
+
+**Execution** (from the course directory):
+
+```bash
+python3 07-communicating-with-the-outside/04_read_fasta.py
+```
+
+**Example output**
+
+```text
+sample_1 ATGCGGTA 8
+sample_2 CCGGTTAA 8
+```
+
+**Independent exercise.** Generate a third synthetic FASTA record spread over three lines and verify its sequence and total length.
+
+### Laboratory 7.5: Read a filename from the command line
+
+**Objective.** Write a program that accepts a filename from the terminal and prints its contents. Handle missing arguments and file errors.
+
+**Conceptual foundations and methodology.** `sys.argv` contains the script name followed by command-line arguments. Checking its length prevents attempts to access a missing filename. `sys.exit()` with a message reports an error and a nonzero status. Quoting a filename in the shell protects spaces in the path.
+
+**Implementation:** [show_file.py](07-communicating-with-the-outside/show_file.py)
+
+```python
+"""Read a filename from the command line."""
+
+import sys
+
+if len(sys.argv) != 2:
+    sys.exit("Usage: python3 show_file.py FILE")
+
+filename = sys.argv[1]
+try:
+    with open(filename, encoding="utf-8") as file:
+        print(file.read(), end="")
+except OSError as error:
+    sys.exit(str(error))
+```
+
+Run `python3 generate_demo_data.py` before this laboratory.
+
+**Execution** (from the course directory):
+
+```bash
+python3 07-communicating-with-the-outside/show_file.py 07-communicating-with-the-outside/sample.fa
+```
+
+**Example output**
+
+```text
+>sample_1 first example
+ATGC
+GGTA
+>sample_2 second example
+CCGG
+TTAA
+```
+
+**Independent exercise.** Run the script without an argument and with a nonexistent path; compare the messages and shell exit status.
+
+### Laboratory 7.6: Filter FASTA records using command-line options
+
+**Objective.** Write a command-line program that keeps FASTA sequences at or above a chosen minimum length. Add a help option using getopt.
+
+**Conceptual foundations and methodology.** `getopt` separates options from positional arguments. `-l` requires a value, converted to an integer; `-h` displays usage. The script retains complete FASTA records whose lengths are at least the threshold. It is a record filter, not a trimming operation.
+
+**Implementation:** [filter_fasta.py](07-communicating-with-the-outside/filter_fasta.py)
+
+```python
+"""Filter FASTA records using command-line options."""
+
+import getopt
+import sys
+
+usage = "Usage: python3 filter_fasta.py [-l MIN_LENGTH] FILE"
+
+try:
+    options, files = getopt.getopt(sys.argv[1:], "hl:")
+    settings = dict(options)
+    if "-h" in settings:
+        print(usage)
+        sys.exit(0)
+    if len(files) != 1:
+        sys.exit(usage)
+    minimum_length = int(settings.get("-l", 0))
+    if minimum_length < 0:
+        raise ValueError("Minimum length must be nonnegative")
+except (getopt.GetoptError, ValueError) as error:
+    sys.exit(str(error))
+
+# Collect sequence lines belonging to each FASTA header.
+records = {}
+name = None
+try:
+    with open(files[0], encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                name = line[1:].split()[0]
+                if name in records:
+                    raise ValueError("Duplicate FASTA identifier: " + name)
+                records[name] = ""
+            elif name is None:
+                raise ValueError("Missing FASTA header")
+            else:
+                records[name] += line
+except (OSError, ValueError) as error:
+    sys.exit(str(error))
+
+# Display only sequences that meet the length requirement.
+for name, dna in records.items():
+    if len(dna) >= minimum_length:
+        print(f">{name}\n{dna}")
+```
+
+Run `python3 generate_demo_data.py` before this laboratory. For usage information, run `python3 07-communicating-with-the-outside/filter_fasta.py -h`.
+
+**Execution** (from the course directory):
+
+```bash
+python3 07-communicating-with-the-outside/filter_fasta.py -l 8 07-communicating-with-the-outside/sample.fa
+```
+
+**Example output**
+
+```text
+>sample_1
+ATGCGGTA
+>sample_2
+CCGGTTAA
+```
+
+**Independent exercise.** Run the filter with thresholds of 8 and 9, then explain why the second output is empty.
+
+### Laboratory 7.7: Use standard input, output and error streams
+
+**Objective.** Read a DNA sequence from standard input and print its length to standard output. Send an error to standard error when input is empty.
+
+**Conceptual foundations and methodology.** Standard input, output and error are independent streams. Shell pipes connect one process’s output to another process’s input. Diagnostics sent to standard error need not contaminate a data stream redirected to a file. The example measures the length of stripped input; embedded newlines are not removed.
+
+**Implementation:** [read_sequence.py](07-communicating-with-the-outside/read_sequence.py)
+
+```python
+"""Use standard input, output and error streams."""
+
+import sys
+
+sequence = sys.stdin.read().strip().upper()
+if not sequence:
+    sys.stderr.write("No sequence was provided.\n")
+    sys.exit(1)
+sys.stdout.write(f"Length: {len(sequence)}\n")
+```
+
+**Execution** (from the course directory):
+
+```bash
+printf 'ATGC' | python3 07-communicating-with-the-outside/read_sequence.py
+```
+
+**Example output**
+
+```text
+Length: 4
+```
+
+**Independent exercise.** Send empty input and inspect the exit code using `echo $?`; then redirect valid output to a file.
+
+### Laboratory 7.8: Run an external program from Python
+
+**Objective.** Run the external ls command from Python using subprocess and display its return code.
+
+**Conceptual foundations and methodology.** `subprocess.run()` executes an external command from Python. Supplying arguments as a list avoids implicit shell expansion. `check=True` raises an exception if the command exits unsuccessfully. The listing depends on the working directory, so only the successful exit status is invariant in this example.
+
+**Implementation:** [08_external_program.py](07-communicating-with-the-outside/08_external_program.py)
+
+```python
+"""Run an external program from Python."""
+
+import subprocess
+
+result = subprocess.run(["ls", "-l"], check=True)
+print("Return code:", result.returncode)
+```
+
+**Execution** (from the course directory):
+
+```bash
+python3 07-communicating-with-the-outside/08_external_program.py
+```
+
+**Example output**
+
+```text
+[Directory listing varies with the working directory.]
+Return code: 0
+```
+
+**Independent exercise.** Change the command to `pwd` and explain the relationship between its output and the current working directory.
 
 ## 8. Biopython
 
-[Biopython](https://biopython.org/) is a collection of Python tools for biological computation. The course introduces it through a sequence identification problem using NCBI BLAST.
+**Focus:** Biological computation and sequence database searches.
 
-### Problem 8.1: Install Biopython and check its version
+**Learning objectives:** Configure Biopython, explain nucleotide BLAST queries, and interpret alignment evidence and E-values.
 
-Install Biopython and write a program that prints its installed version.
+### Laboratory 8.1: Install Biopython and check its version
 
-**Solution:** [01_biopython_version.py](08-biopython/01_biopython_version.py)
+**Objective.** Install Biopython and write a program that prints its installed version.
 
-Run: `python3 08-biopython/01_biopython_version.py`
+**Conceptual foundations and methodology.** Biopython provides libraries for biological sequence representation, file parsing and external analysis services. A virtual environment isolates the dependency from other projects. Inspecting `Bio.__version__` records the installed version for reproducibility.
 
-**Expected result:** Version depends on the installation.
+**Implementation:** [01_biopython_version.py](08-biopython/01_biopython_version.py)
 
-### Problem 8.2: Search for a DNA sequence using BLAST
+```python
+"""Install Biopython and check its version."""
 
-Use Biopython to submit a suitable public DNA sequence in FASTA format to NCBI BLAST and save the XML response.
+import Bio
 
-**Solution:** [02_blast_search.py](08-biopython/02_blast_search.py)
+print(Bio.__version__)
+```
 
-Run: `python3 08-biopython/02_blast_search.py`
+Install Biopython using the setup instructions above.
 
-**Expected result:** Creates blast_results.xml if the online search succeeds.
+**Execution** (from the course directory):
 
-Before running, place a suitable real, publicly shareable sequence in `08-biopython/query.fa`. Internet access is required. Do not submit private sequences. Follow [NCBI usage guidance](https://blast.ncbi.nlm.nih.gov/Blast.cgi). The short toy sequences used earlier are not suitable for identifying species.
+```bash
+python3 08-biopython/01_biopython_version.py
+```
 
-### Problem 8.3: Read BLAST results and find significant matches
+**Example output**
 
-Read the XML file from the previous problem and display alignments with E-values below 0.01, including the matching sequences.
+```text
+1.86
+(The installed version may differ.)
+```
 
-**Solution:** [03_read_blast_results.py](08-biopython/03_read_blast_results.py)
+**Independent exercise.** Record the Python and Biopython versions used in your environment alongside the results of an analysis.
 
-Run: `python3 08-biopython/03_read_blast_results.py`
+### Laboratory 8.2: Search for a DNA sequence using BLAST
 
-**Expected result:** Results depend on the actual BLAST search; no match is guaranteed.
+**Objective.** Use Biopython to submit a suitable public DNA sequence in FASTA format to NCBI BLAST and save the XML response.
 
-Run Problem 8.2 first. An E-value is the expected number of chance matches of that score or better; it is not a probability of species identity.
+**Conceptual foundations and methodology.** BLAST searches sequence databases for local alignments. `blastn` compares a nucleotide query with a nucleotide database; `nt` is the specified database in this example. The request is submitted to an external NCBI service and XML is saved for later parsing. Use a single suitable publicly shareable query, follow service usage guidance, and record the database and search date. Never submit confidential data.
+
+**Implementation:** [02_blast_search.py](08-biopython/02_blast_search.py)
+
+```python
+"""Search for a DNA sequence using BLAST."""
+
+from pathlib import Path
+
+folder = Path(__file__).resolve().parent
+
+from Bio.Blast import NCBIWWW
+
+if not (folder / "query.fa").is_file():
+    raise SystemExit("Add a suitable public DNA sequence to query.fa first.")
+
+with open(folder / "query.fa", encoding="utf-8") as file:
+    query = file.read()
+
+# Search nucleotide sequences against a nucleotide database.
+with NCBIWWW.qblast("blastn", "nt", query, format_type="XML") as handle:
+    with open(folder / "blast_results.xml", "w", encoding="utf-8") as output:
+        output.write(handle.read())
+```
+
+Install Biopython and provide a single suitable public FASTA query at `08-biopython/query.fa`. Internet access is required.
+
+**Execution** (from the course directory):
+
+```bash
+python3 08-biopython/02_blast_search.py
+```
+
+**Example output**
+
+If the online request succeeds, the script writes `08-biopython/blast_results.xml`. No numerical outcome is specified; this online exercise was not executed.
+
+**Independent exercise.** Choose a documented public nucleotide accession, record its provenance, and describe which evidence would be needed to interpret a match.
+
+### Laboratory 8.3: Read BLAST results and find significant matches
+
+**Objective.** Read the XML file from the previous problem and display alignments with E-values below 0.01, including the matching sequences.
+
+**Conceptual foundations and methodology.** An alignment can contain multiple high-scoring segment pairs (HSPs). The parser iterates through each alignment and HSP, retaining E-values strictly below 0.01. An E-value estimates the number of chance hits at least as strong under the search model; it is not a probability that a species identification is correct. Evaluate coverage, identity, database composition and competing hits as well.
+
+**Implementation:** [03_read_blast_results.py](08-biopython/03_read_blast_results.py)
+
+```python
+"""Read BLAST results and find significant matches."""
+
+from pathlib import Path
+
+folder = Path(__file__).resolve().parent
+
+from Bio.Blast import NCBIXML
+
+if not (folder / "blast_results.xml").is_file():
+    raise SystemExit("Run the BLAST search in Problem 8.2 first.")
+
+with open(folder / "blast_results.xml", encoding="utf-8") as file:
+    record = NCBIXML.read(file)  # One query sequence
+
+print("Number of alignments:", len(record.alignments))
+
+threshold = 0.01
+for alignment in record.alignments:
+    for hsp in alignment.hsps:
+        if hsp.expect < threshold:
+            print("Sequence:", alignment.title)
+            print("Subject length:", alignment.length)
+            print("E-value:", hsp.expect)
+            print("Query:  ", hsp.query)
+            print("Match:  ", hsp.match)
+            print("Subject:", hsp.sbjct)
+            print()
+```
+
+Provide a single-query BLAST XML response at `08-biopython/blast_results.xml` before execution.
+
+**Execution** (from the course directory):
+
+```bash
+python3 08-biopython/03_read_blast_results.py
+```
+
+**Example output**
+
+The number of alignments and retained HSPs depends on the XML input. This exercise was not run against a real BLAST response.
+
+**Independent exercise.** Compare thresholds of 0.01 and 0.001 on the same saved result, and report how the number of retained HSPs changes.
 
 ## 9. Final Project: DNA Sequence Analysis
 
 **Status:** Completed as part of the course.  
 **Language:** Python 3  
-**Project directory:** `final_project/`
+**Availability:** Technical overview only; assessed implementation is not distributed.
 
 ### Project overview
 
-For my final project, I developed a command-line program to analyse DNA sequences stored in a multi-FASTA file. I wanted to apply the Python concepts covered in the course to a biological dataset, rather than write a separate script for every calculation.
+The completed coursework integrated foundational programming techniques into a modular command-line workflow for analysing multi-FASTA sequence records. This overview describes its computational architecture, methodological assumptions and limitations without reproducing the assessment or its implementation.
 
-The program reads sequence records, calculates sequence lengths, searches for open reading frames (ORFs) and measures the frequency of repeated DNA patterns. I divided the work into small modules so that the individual functions could be reused and tested separately. The project uses standard Python features and does not require Biopython for these analyses.
+The program reads sequence records, calculates sequence lengths, searches for open reading frames (ORFs) and measures the frequency of repeated DNA patterns. The workflow separates the individual calculations into modules to support reuse and independent testing. The project uses standard Python features and does not require Biopython for these analyses.
 
 ### Project structure
 
-The following describes the local project files I worked with. 
+The following diagram documents the architecture of the completed coursework. These assessment files are intentionally not included in the public repository. 
 
 ```text
 final_project/
@@ -643,17 +2190,17 @@ final_project/
 
 #### FASTA reading and sequence statistics
 
-FASTA is a text format for storing biological sequences. A record contains a header with an identifier and one or more lines of sequence data. My parser joins the sequence lines belonging to each record and stores them in a dictionary, with the sequence identifier as the key.
+FASTA is a text format for storing biological sequences. A record contains a header with an identifier and one or more lines of sequence data. The parser joins the sequence lines belonging to each record and stores them in a dictionary, with the sequence identifier as the key.
 
-The record-counting module reports the number of entries in the file. The length module uses the stored sequence strings to calculate their lengths and identify the longest and shortest sequences. I also accounted for the possibility that several identifiers share the same extreme length.
+The record-counting module reports the number of entries in the file. The length module uses the stored sequence strings to calculate their lengths and identify the longest and shortest sequences. The summary accounts for the possibility that several identifiers share the same extreme length.
 
 #### Reading frames and open reading frames
 
-A reading frame determines how a nucleotide sequence is divided into codons. My program searches three frames on the original strand and three on its reverse complement. The reverse complement is constructed using DNA base-pairing rules; simply reversing the original string would not represent the opposite strand correctly.
+A reading frame determines how a nucleotide sequence is divided into codons. The program searches three frames on the original strand and three on its reverse complement. The reverse complement is constructed using DNA base-pairing rules; simply reversing the original string would not represent the opposite strand correctly.
 
 The ORF analysis searches for complete regions beginning with `ATG` and ending at the first in-frame `TAA`, `TAG` or `TGA`. It stores the strand, frame, start and end positions, length and nucleotide sequence for each region it reports. The main script then filters the results by the selected strand and frame and reports the longest ORF in the file or in a specified sequence.
 
-I use one-based positions for reporting and include the stop codon in the length. This is a computational search for potential coding regions, not experimental evidence that a region encodes a functional protein.
+The implementation uses one-based positions for reporting and includes the stop codon in the length. This is a computational search for potential coding regions, not experimental evidence that a region encodes a functional protein.
 
 #### DNA repeat analysis
 
@@ -661,16 +2208,25 @@ The repeat module uses a sliding-window approach to examine fixed-length substri
 
 The main program reports the maximum frequency, the patterns that share that frequency, and the number of distinct patterns tied for the maximum. It also allows a user to look up a particular repeated substring interactively. A substring occurring only once is not retained in the repeat dictionary.
 
-### Running the local project
+### Analytical workflow and interpretation
 
-From the course directory, in a private workspace containing the project scripts and a permitted FASTA file:
-
-```bash
-cd final_project
-python3 index.py path/to/sequences.fasta
+```text
+Multi-FASTA records
+        |
+        v
+Parse records and preserve identifiers
+        |
+        +--> Record counts and sequence length summaries
+        +--> Strand and reading-frame analysis
+        +--> Sliding-window substring frequency analysis
+        |
+        v
+Report results with coordinate and counting conventions
 ```
 
-The program requests a strand (`F` or `R`), a reading frame (`1`, `2` or `3`), a sequence identifier and a repeat length. The original course task focuses on the forward strand; reverse-complement analysis is an extension I added. The repeat search remains forward-strand only. A user can enter `exit` to leave the interactive repeat lookup.
+The workflow distinguishes codon-based searches, which advance in steps of three, from repeat searches, which advance one nucleotide at a time. Reverse-complement analysis extends the forward-strand search to three additional reading frames. Repeated substrings are counted on the forward strand only. The reported ORFs are sequence-based candidates rather than confirmed protein-coding genes.
+
+The independent laboratories in Sections 5 and 7 provide public demonstrations of the underlying sequence and parsing methods. The project architecture is documented for educational context; it is not an executable assessment distribution.
 
 ### Implementation notes and limitations
 
@@ -680,34 +2236,18 @@ The program requests a strand (`F` or `R`), a reading frame (`1`, `2` or `3`), a
 - The main script's maximum-ORF lookup returns the first maximum if multiple ORFs tie. The repeat and sequence-length summaries explicitly account for ties.
 - The current command-line workflow exits if the selected frame has no complete ORF; separating the analyses would allow repeat analysis to continue independently.
 
-### What I learned
+### Integration of computational concepts
 
-This project helped me combine file input, string slicing, dictionaries, sets, nested loops, conditional statements and reusable functions into a single genomic data analysis workflow. It also helped me understand the distinction between codon-based searches and overlapping substring searches, the importance of sequence orientation and coordinate conventions, and how to summarise results rather than display large raw data structures.
+The project demonstrates how file parsing, dictionaries, nested iteration, coordinate conventions, modular design and summary statistics can be combined in a single sequence-analysis workflow. Reliable analysis depends on explicit definitions of the biological features being counted, consistent coordinate conventions and appropriate validation of input sequences.
 
-### Academic integrity and data use
+## Reproducibility and academic integrity
 
-This is my own summary of the programming work completed during the Johns Hopkins University course on Coursera. The project description uses original wording. Assessment prompts, quiz answers, assessment-specific outputs and restricted datasets are not reproduced here. The assessed implementation and assessment files should remain in a private workspace unless their public redistribution is explicitly permitted. For a public code demonstration, use independently designed exercises and synthetic or appropriately licensed sequence data. See [Coursera's Terms of Use and Honor Code](https://www.coursera.org/about/terms).
+The laboratories use independently prepared illustrative inputs and supplementary scripts. The original graded project, assessment questions, answer keys, lecture files and course datasets are excluded. The project overview documents completed coursework without distributing its implementation. The materials were developed with AI-assisted drafting and review and are not presented as original research findings. Third-party software and course concepts remain attributed to their respective authors and institutions. See [Coursera’s Terms of Use and Honor Code](https://www.coursera.org/about/terms).
 
-## Learning outcomes
+## References
 
-By working through these topics, a learner can develop the ability to:
-
-- Write and run basic Python programs for genomic data.
-- Work with DNA strings and calculate GC content.
-- Organise information using lists, tuples, sets and dictionaries.
-- Use decisions and loops to search, check and process sequences.
-- Create functions for stop codons, sequence complements and other reusable tasks.
-- Understand modules, packages, file input and command-line arguments.
-- Read simple FASTA files and prepare basic genomic data workflows.
-- Understand how Biopython connects Python to bioinformatics tools such as BLAST.
-- Combine reusable modules into a command-line workflow for sequence statistics, ORF searches and repeat analysis.
-
-## References and academic integrity
-
-These are AI-assisted study notes based on the course lecture slides and subtitles, with independently rewritten explanations and illustrative practice data. They cover the main programming demonstrations rather than reproduce every interactive command or lecture word for word. Older syntax and a few implementation details have been updated for Python 3. The code is stored in separate Python scripts and is intended for learning; it does not represent new research results.
-
-- Mihaela Pertea and Steven L. Salzberg. [Python for Genomic Data Science](https://www.coursera.org/learn/python-genomics), Johns Hopkins University, Coursera. Lectures 1–8 (primary learning source).
-- [Python documentation](https://docs.python.org/3/)
-- [Biopython documentation](https://biopython.org/wiki/Documentation)
-- [NCBI BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi)
-- [Genomic Data Science Specialization](https://www.coursera.org/specializations/genomic-data-science)
+- Pertea, M., and Salzberg, S. L. *Python for Genomic Data Science*. Johns Hopkins University, Coursera. [Course page](https://www.coursera.org/learn/python-genomics).
+- Python Software Foundation. [Python 3 documentation](https://docs.python.org/3/).
+- Biopython Project. [Documentation](https://biopython.org/wiki/Documentation).
+- National Center for Biotechnology Information. [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi).
+- Johns Hopkins University. [Genomic Data Science Specialization](https://www.coursera.org/specializations/genomic-data-science).

@@ -1,4 +1,4 @@
-"""Problem 7.7: Use standard input, output and error streams."""
+"""Laboratory 7.7: Use standard input, output and error streams."""
 
 import sys
 

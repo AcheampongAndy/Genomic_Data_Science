@@ -1,4 +1,4 @@
-"""Problem 4.6: Understand range and sequence positions."""
+"""Laboratory 4.6: Understand range and sequence positions."""
 
 print(list(range(4)))
 print(list(range(2, 6)))

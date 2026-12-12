@@ -1,4 +1,4 @@
-"""Problem 4.9: Skip unwanted characters using continue."""
+"""Laboratory 4.9: Skip unwanted characters using continue."""
 
 protein = "MKTQJXA"
 allowed = "ACDEFGHIKLMNPQRSTVWY"

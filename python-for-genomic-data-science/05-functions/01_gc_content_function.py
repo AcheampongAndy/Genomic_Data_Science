@@ -1,4 +1,4 @@
-"""Problem 5.1: Create a reusable GC content function."""
+"""Laboratory 5.1: Create a reusable GC content function."""
 
 def gc_content(dna):
     """Return GC percentage among known A, C, G and T bases."""

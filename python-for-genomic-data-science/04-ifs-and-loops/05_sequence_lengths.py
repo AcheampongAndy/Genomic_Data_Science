@@ -1,4 +1,4 @@
-"""Problem 4.5: Measure several DNA sequences using a for loop."""
+"""Laboratory 4.5: Measure several DNA sequences using a for loop."""
 
 sequences = ["ATG", "CGTAA", "GGCC"]
 

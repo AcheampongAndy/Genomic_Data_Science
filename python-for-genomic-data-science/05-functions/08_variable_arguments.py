@@ -1,4 +1,4 @@
-"""Problem 5.8: Pass a variable number of arguments."""
+"""Laboratory 5.8: Pass a variable number of arguments."""
 
 def total_length(*sequences):
     total = 0

@@ -1,4 +1,4 @@
-"""Problem 5.4: Reverse a DNA sequence."""
+"""Laboratory 5.4: Reverse a DNA sequence."""
 
 def reverse_sequence(dna):
     return dna[::-1]

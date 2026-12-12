@@ -1,4 +1,4 @@
-"""Problem 4.2: Work with comparison and logical operators."""
+"""Laboratory 4.2: Work with comparison and logical operators."""
 
 dna = "ATGCN"
 print(len(dna) >= 5)

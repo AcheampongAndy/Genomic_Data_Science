@@ -1,4 +1,4 @@
-"""Problem 4.7: Detect unexpected protein characters."""
+"""Laboratory 4.7: Detect unexpected protein characters."""
 
 protein = "MKTQJXA"
 standard_amino_acids = "ACDEFGHIKLMNPQRSTVWY"

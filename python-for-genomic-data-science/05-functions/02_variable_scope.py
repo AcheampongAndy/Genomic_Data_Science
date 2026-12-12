@@ -1,4 +1,4 @@
-"""Problem 5.2: Understand local and global variables."""
+"""Laboratory 5.2: Understand local and global variables."""
 
 sequence = "ATGC"
 

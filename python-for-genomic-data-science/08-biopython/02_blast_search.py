@@ -1,4 +1,4 @@
-"""Problem 8.2: Search for a DNA sequence using BLAST."""
+"""Laboratory 8.2: Search for a DNA sequence using BLAST."""
 
 from pathlib import Path
 

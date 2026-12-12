@@ -1,4 +1,4 @@
-"""Problem 3.1: Store and update gene information using a list."""
+"""Laboratory 3.1: Store and update gene information using a list."""
 
 gene_data = ["GENE1", 0.02, 0.001, 0.05]
 

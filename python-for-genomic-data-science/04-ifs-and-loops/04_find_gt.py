@@ -1,4 +1,4 @@
-"""Problem 4.4: Find every GT pattern using a while loop."""
+"""Laboratory 4.4: Find every GT pattern using a while loop."""
 
 dna = "AGTCCGTAGT"
 position = dna.find("GT")

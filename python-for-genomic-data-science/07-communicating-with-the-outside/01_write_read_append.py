@@ -1,4 +1,4 @@
-"""Problem 7.1: Write, read and append to a text file."""
+"""Laboratory 7.1: Write, read and append to a text file."""
 
 from pathlib import Path
 

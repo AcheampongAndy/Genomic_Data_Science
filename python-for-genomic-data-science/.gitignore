@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+07-communicating-with-the-outside/sequence.txt
+08-biopython/query.fa
+08-biopython/blast_results.xml
+
+# Local sequence files and assessment materials
+*.fa
+*.fasta
+*.fna
+*.fq
+*.fastq
+*.gz
+*.zip
+final_project/
+homework*/
